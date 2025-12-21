@@ -3,7 +3,7 @@ import { noop } from "es-toolkit";
 import React, { createContext, useState } from "react";
 import { useLocation } from "react-router";
 
-import { getPlatform } from "#/helpers/device";
+import { getPlatform, isAndroid, isIosTheme } from "#/helpers/device";
 import useStateRef from "#/helpers/useStateRef";
 import { clearRecoveredText } from "#/helpers/useTextRecovery";
 import { useAppDispatch } from "#/store";
@@ -142,6 +142,8 @@ export function DynamicDismissableModal({
       onDidDismiss={() => {
         setIsOpen(false);
 
+        performAndroidModalBugWorkaroundIfNeeded();
+
         // in case onDidDismiss incorrectly called by Ionic, don't proceed
         if (!canDismissRef_.current) return;
 
@@ -185,3 +187,32 @@ export const DynamicDismissableModalContext = createContext<{
   dismiss: () => void;
   setCanDismiss: (canDismiss: boolean) => void;
 }>({ dismiss: noop, setCanDismiss: noop });
+
+/**
+ * Ionic and/or Android has an inconsistent bug
+ * specific to Android+iOS modal animations.
+ *
+ * On those devices, check if the transform failed
+ * to be applied, and if so, reset it manually.
+ *
+ * @see https://github.com/aeharding/voyager/issues/2183
+ */
+function performAndroidModalBugWorkaroundIfNeeded() {
+  if (!isAndroid()) return; // only Android is affected
+  if (!isIosTheme()) return; // only iOS theme is affected
+
+  queueMicrotask(() => {
+    const tabs = document.querySelector("ion-tabs");
+
+    // If the transform was successfully reset by Ionic, return
+    if (!tabs?.style.transform) return;
+
+    tabs.style.transform = "";
+    tabs.style.overflow = "";
+
+    const app = document.querySelector("ion-app");
+    if (app) app.style.backgroundColor = "";
+
+    document.body.classList.remove("backdrop-no-scroll");
+  });
+}
