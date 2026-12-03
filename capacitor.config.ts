@@ -24,6 +24,9 @@ const config: CapacitorConfig = {
       // Global shim is reverted in nativeFetch.ts
       enabled: true,
     },
+    SystemBars: {
+      initialViewportFitValueHint: "cover",
+    },
   },
 };
 

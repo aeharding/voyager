@@ -1,30 +1,68 @@
 diff --git a/android/src/main/java/com/capacitorjs/plugins/haptics/Haptics.java b/android/src/main/java/com/capacitorjs/plugins/haptics/Haptics.java
-index 392aa419018477319f46f0e4e93fd4eec4847e29..ef3f435c908662bf5de139d229e3b71bf67d6a0f 100644
+index 2a7fe8c..e954427 100644
 --- a/android/src/main/java/com/capacitorjs/plugins/haptics/Haptics.java
 +++ b/android/src/main/java/com/capacitorjs/plugins/haptics/Haptics.java
-@@ -60,7 +60,7 @@ public class Haptics {
+@@ -46,6 +46,10 @@ public class Haptics {
      }
  
      public void performHaptics(HapticsVibrationType type) {
--        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && vibrator.hasAmplitudeControl()) {
-             vibrator.vibrate(VibrationEffect.createWaveform(type.getTimings(), type.getAmplitudes(), -1));
-         } else {
-             vibratePre26(type.getOldSDKPattern());
+-        vibrator.vibrate(VibrationEffect.createWaveform(type.getTimings(), type.getAmplitudes(), -1));
++        if (vibrator.hasAmplitudeControl()) {
++            vibrator.vibrate(VibrationEffect.createWaveform(type.getTimings(), type.getAmplitudes(), -1));
++        } else {
++            vibrator.vibrate(VibrationEffect.createWaveform(type.getFallbackTimings(), -1));
++        }
+     }
+ }
 diff --git a/android/src/main/java/com/capacitorjs/plugins/haptics/arguments/HapticsImpactType.java b/android/src/main/java/com/capacitorjs/plugins/haptics/arguments/HapticsImpactType.java
-index 9dcf4fc0a6e08449039d384b13018e58bfd07a67..b50f0916426d0bca8495c6809d0921969ad0ed0c 100644
+index 1fb7db2..03be00f 100644
 --- a/android/src/main/java/com/capacitorjs/plugins/haptics/arguments/HapticsImpactType.java
 +++ b/android/src/main/java/com/capacitorjs/plugins/haptics/arguments/HapticsImpactType.java
-@@ -1,9 +1,9 @@
+@@ -1,18 +1,20 @@
  package com.capacitorjs.plugins.haptics.arguments;
  
  public enum HapticsImpactType implements HapticsVibrationType {
--    LIGHT("LIGHT", new long[] { 0, 50 }, new int[] { 0, 110 }, new long[] { 0, 20 }),
--    MEDIUM("MEDIUM", new long[] { 0, 43 }, new int[] { 0, 180 }, new long[] { 0, 43 }),
--    HEAVY("HEAVY", new long[] { 0, 60 }, new int[] { 0, 255 }, new long[] { 0, 61 });
+-    LIGHT("LIGHT", new long[] { 0, 50 }, new int[] { 0, 110 }),
+-    MEDIUM("MEDIUM", new long[] { 0, 43 }, new int[] { 0, 180 }),
+-    HEAVY("HEAVY", new long[] { 0, 60 }, new int[] { 0, 255 });
 +    LIGHT("LIGHT", new long[] { 0, 6 }, new int[] { 0, 60 }, new long[] { 0, 35 }),
 +    MEDIUM("MEDIUM", new long[] { 0, 43 }, new int[] { 0, 180 }, new long[] { 0, 50 }),
 +    HEAVY("HEAVY", new long[] { 0, 60 }, new int[] { 0, 255 }, new long[] { 0, 65 });
  
      private final String type;
      private final long[] timings;
+     private final int[] amplitudes;
++    private final long[] fallbackTimings;
+ 
+-    HapticsImpactType(String type, long[] timings, int[] amplitudes) {
++    HapticsImpactType(String type, long[] timings, int[] amplitudes, long[] fallbackTimings) {
+         this.type = type;
+         this.timings = timings;
+         this.amplitudes = amplitudes;
++        this.fallbackTimings = fallbackTimings;
+     }
+ 
+     public static HapticsImpactType fromString(String style) {
+@@ -33,4 +35,9 @@ public enum HapticsImpactType implements HapticsVibrationType {
+     public int[] getAmplitudes() {
+         return amplitudes;
+     }
++
++    @Override
++    public long[] getFallbackTimings() {
++        return fallbackTimings;
++    }
+ }
+diff --git a/android/src/main/java/com/capacitorjs/plugins/haptics/arguments/HapticsVibrationType.java b/android/src/main/java/com/capacitorjs/plugins/haptics/arguments/HapticsVibrationType.java
+index 1958294..154519b 100644
+--- a/android/src/main/java/com/capacitorjs/plugins/haptics/arguments/HapticsVibrationType.java
++++ b/android/src/main/java/com/capacitorjs/plugins/haptics/arguments/HapticsVibrationType.java
+@@ -4,4 +4,8 @@ public interface HapticsVibrationType {
+     long[] getTimings();
+ 
+     int[] getAmplitudes();
++
++    default long[] getFallbackTimings() {
++        return getTimings();
++    }
+ }
