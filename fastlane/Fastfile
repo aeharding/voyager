@@ -50,6 +50,20 @@ platform :ios do
       )
     end
   end
+
+  desc "Renew expired App Store certificate and provisioning profiles in match"
+  lane :renew_certs do
+    setup_ci if ENV['CI']
+    match(
+      type: "appstore",
+      api_key_path: "authkey.json",
+      readonly: false,
+      renew_expired_certs: true,
+      force: true,
+      git_full_name: "github-actions[bot]",
+      git_user_email: "41898282+github-actions[bot]@users.noreply.github.com"
+    )
+  end
 end
 
 platform :android do
