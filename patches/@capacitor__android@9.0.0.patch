@@ -1,8 +1,8 @@
 diff --git a/capacitor/src/main/java/com/getcapacitor/plugin/SystemBars.java b/capacitor/src/main/java/com/getcapacitor/plugin/SystemBars.java
-index b3c95916a74f19bc50bcd81f7529e444c9f109ca..ee5cd5c0ea1a82762b166aa4f1de8b337e552dfd 100644
+index c6ae3f1..270153a 100644
 --- a/capacitor/src/main/java/com/getcapacitor/plugin/SystemBars.java
 +++ b/capacitor/src/main/java/com/getcapacitor/plugin/SystemBars.java
-@@ -280,20 +280,23 @@ public class SystemBars extends Plugin {
+@@ -302,20 +302,23 @@ public class SystemBars extends Plugin {
      }
  
      private void setStyle(String style, String bar) {
