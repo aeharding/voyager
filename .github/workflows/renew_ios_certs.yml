@@ -1,0 +1,32 @@
+name: renew_ios_certs
+
+on:
+  workflow_dispatch:
+
+jobs:
+  renew_ios_certs:
+    concurrency:
+      group: ios-release
+    environment: deploy
+    runs-on: macos-26
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+
+      - name: Install Fastlane
+        run: |
+          gem install bundler
+          bundle install
+
+      - name: Renew App Store certificate and provisioning profiles
+        run: |
+          echo "$APP_STORE_CONNECT_KEY" > authkey.json
+          bundle exec fastlane ios renew_certs
+        env:
+          MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+          MATCH_GIT_BASIC_AUTHORIZATION: ${{ secrets.MATCH_GIT_BASIC_AUTHORIZATION }}
+          APP_STORE_CONNECT_KEY: ${{ secrets.APP_STORE_CONNECT_KEY }}
