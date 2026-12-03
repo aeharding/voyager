@@ -54,12 +54,29 @@ platform :ios do
   desc "Renew expired App Store certificate and provisioning profiles in match"
   lane :renew_certs do
     setup_ci if ENV['CI']
+
+    # Delete stale Voyager App Store profiles on Apple's portal so sigh does not
+    # append a timestamp suffix (which breaks PROVISIONING_PROFILE_SPECIFIER).
+    Spaceship::ConnectAPI.token = Spaceship::ConnectAPI::Token.from(
+      filepath: File.expand_path("../authkey.json", __dir__)
+    )
+    app_ids = CredentialsManager::AppfileConfig.try_fetch_value(:app_identifier)
+    app_ids.each do |app_id|
+      base_name = "match AppStore #{app_id}"
+      Spaceship::ConnectAPI::Profile.all(filter: { name: base_name }).each do |profile|
+        next unless profile.name == base_name || profile.name.start_with?("#{base_name} ")
+        UI.message("Deleting existing portal profile '#{profile.name}' (#{profile.id})")
+        profile.delete!
+      end
+    end
+
     match(
       type: "appstore",
       api_key_path: "authkey.json",
       readonly: false,
       renew_expired_certs: true,
       force: true,
+      fail_on_name_taken: true,
       git_full_name: "github-actions[bot]",
       git_user_email: "41898282+github-actions[bot]@users.noreply.github.com"
     )
