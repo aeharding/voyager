@@ -232,8 +232,8 @@ importers:
         specifier: ^11.0.0
         version: 11.0.0
       threadiverse:
-        specifier: ^0.21.2
-        version: 0.21.2(supports-color@7.2.0)
+        specifier: ^0.22.0
+        version: 0.22.0(supports-color@7.2.0)
       ua-parser-js:
         specifier: ^2.0.10
         version: 2.0.10
@@ -4232,8 +4232,8 @@ packages:
   lemmy-js-client@0.20.0-alpha.18:
     resolution: {integrity: sha512-oZy8DboTWfUar4mPWpi7SYrOEjTBJxkvd1e6QaVwoA5UhqQV1WhxEYbzrpi/gXnEokaVQ0i5sjtL/Y2PHMO3MQ==}
 
-  lemmy-js-client@1.0.0-invite.1:
-    resolution: {integrity: sha512-PehLEYXnKjNmnPiuKCTmJfz3zbSvxOvixOVmIDQFEw+FwQ/Vp991b6KnUuI0MVFg9bYoT8xFbC1WqjUbPeEfGA==}
+  lemmy-js-client@1.0.0-resend-verification.0:
+    resolution: {integrity: sha512-XuHyuN+A2VEQo4OOtov0CpU8976Dz8lVPGrmu5rbccdQWcLCc+G+6uyU6LksOSFUbq5cAhPzWx80c5hLEDZK7w==}
 
   leven@3.1.0:
     resolution: {integrity: sha512-qsda+H8jTaUaN/x5vzW2rzc+8Rw4TAQ/4KjB46IwK5VH+IlVeeeje/EoZRpiXvIqjFgK84QffqPztGI3VBLG1A==}
@@ -5719,8 +5719,8 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
-  threadiverse@0.21.2:
-    resolution: {integrity: sha512-Zgm57F1yE/FCpZecuWPQwGrK9CDHjC1F/ZS72qRhk3IGXnVXxcnX0tVBNP0A6KxggmRvmHHTjCHvC9bCjSsH2A==}
+  threadiverse@0.22.0:
+    resolution: {integrity: sha512-2oYnyN4keqh/BshgjPcJc46xHgOPOFSeHvVGmM2dgHNpLnH5I93PJhm2znvejDIAKcqnHP1HTj2Gupi1JCManw==}
 
   through2@4.0.2:
     resolution: {integrity: sha512-iOqSav00cVxEEICeD7TjLB1sueEL+81Wpzp2bY17uZjZN0pWZPuo4suZ/61VujxmqSGFfgOcNuTZ85QJwNZQpw==}
@@ -10703,7 +10703,7 @@ snapshots:
 
   lemmy-js-client@0.20.0-alpha.18: {}
 
-  lemmy-js-client@1.0.0-invite.1(supports-color@7.2.0):
+  lemmy-js-client@1.0.0-resend-verification.0(supports-color@7.2.0):
     dependencies:
       '@tsoa/runtime': 6.6.0(supports-color@7.2.0)
     transitivePeerDependencies:
@@ -12577,11 +12577,11 @@ snapshots:
       commander: 2.20.3
       source-map-support: 0.5.21
 
-  threadiverse@0.21.2(supports-color@7.2.0):
+  threadiverse@0.22.0(supports-color@7.2.0):
     dependencies:
       compare-versions: 6.1.1
       lemmy-js-client-v0: lemmy-js-client@0.20.0-alpha.18
-      lemmy-js-client-v1: lemmy-js-client@1.0.0-invite.1(supports-color@7.2.0)
+      lemmy-js-client-v1: lemmy-js-client@1.0.0-resend-verification.0(supports-color@7.2.0)
       openapi-fetch: 0.17.0(patch_hash=b2dd08f2548515141d901ea998195956de5ceb21b7013e5e6bd2058553841cd4)
       zod: 4.6.7
     transitivePeerDependencies:
