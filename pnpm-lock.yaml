@@ -232,8 +232,8 @@ importers:
         specifier: ^11.0.0
         version: 11.0.0
       threadiverse:
-        specifier: ^0.22.0
-        version: 0.22.0(supports-color@7.2.0)
+        specifier: ^0.23.0
+        version: 0.23.0(supports-color@7.2.0)
       ua-parser-js:
         specifier: ^2.0.10
         version: 2.0.10
@@ -5719,8 +5719,8 @@ packages:
     engines: {node: '>=10'}
     hasBin: true
 
-  threadiverse@0.22.0:
-    resolution: {integrity: sha512-2oYnyN4keqh/BshgjPcJc46xHgOPOFSeHvVGmM2dgHNpLnH5I93PJhm2znvejDIAKcqnHP1HTj2Gupi1JCManw==}
+  threadiverse@0.23.0:
+    resolution: {integrity: sha512-reAm3DqdTsCqVMamU6Pl8dHX6X4621xsmbsol9Jb0lubzgt4uTzZVl/R3q4i9FhQ6GaheIkRNUa7K/PV+VeNIQ==}
 
   through2@4.0.2:
     resolution: {integrity: sha512-iOqSav00cVxEEICeD7TjLB1sueEL+81Wpzp2bY17uZjZN0pWZPuo4suZ/61VujxmqSGFfgOcNuTZ85QJwNZQpw==}
@@ -12577,7 +12577,7 @@ snapshots:
       commander: 2.20.3
       source-map-support: 0.5.21
 
-  threadiverse@0.22.0(supports-color@7.2.0):
+  threadiverse@0.23.0(supports-color@7.2.0):
     dependencies:
       compare-versions: 6.1.1
       lemmy-js-client-v0: lemmy-js-client@0.20.0-alpha.18
