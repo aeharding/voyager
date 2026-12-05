@@ -506,7 +506,7 @@ export default function Comments({
     [allComments, bottomPadding, header, renderFooter],
   );
 
-  const onScroll = useRangeChange(virtuaRef, (start, end) => {
+  const [onScroll] = useRangeChange(virtuaRef, (start, end) => {
     if (end + 10 > allComments.length && !loadFailed) {
       fetchComments();
     }

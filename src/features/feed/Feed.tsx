@@ -28,7 +28,7 @@ import { useAppSelector } from "#/store";
 import EndPost, { EndPostProps } from "./endItems/EndPost";
 import FeedLoadMoreFailed from "./endItems/FeedLoadMoreFailed";
 import FetchMore from "./endItems/FetchMore";
-import { useRangeChange } from "./useRangeChange";
+import { getScrolledPastRange, useRangeChange } from "./useRangeChange";
 
 const ABORT_REASON_UNMOUNT = "unmount";
 
@@ -123,6 +123,7 @@ export default function Feed<I>({
   const { setScrolledPastSearch } = use(FeedSearchContext);
 
   const startRangeRef = useRef(0);
+  const resetRangeRef = useRef<(() => void) | undefined>(undefined);
 
   const [initialLoad, setInitialLoad] = useState(true);
 
@@ -187,7 +188,11 @@ export default function Feed<I>({
 
         setLoading(false);
         setLoadFailed(true);
-        if (refresh) setItems([]);
+        if (refresh) {
+          startRangeRef.current = 0;
+          resetRangeRef.current?.();
+          setItems([]);
+        }
 
         throw error;
       } finally {
@@ -216,6 +221,8 @@ export default function Feed<I>({
       }
 
       if (refresh) {
+        startRangeRef.current = 0;
+        resetRangeRef.current?.();
         setAtEnd(!currentCursor);
         setItems(filteredNewPageItems);
         updateFilteredNewPageItems();
@@ -276,20 +283,20 @@ export default function Feed<I>({
 
     // if scrolled down
     const startOffset = header ? 1 : 0; // header counts as item to VList
-    if (start > startOffset && start > startRangeRef.current) {
+    const range = getScrolledPastRange(
+      startRangeRef.current,
+      start,
+      startOffset,
+    );
+    if (range) {
       // emit what was removed
-      onRemovedFromTop?.(
-        filteredItems.slice(
-          startRangeRef.current - startOffset,
-          start - startOffset,
-        ),
-      );
+      onRemovedFromTop?.(filteredItems.slice(range[0], range[1]));
     }
 
     startRangeRef.current = start;
   }
 
-  const onScroll = useRangeChange(
+  const [onScroll, resetRange] = useRangeChange(
     virtuaHandle,
     function onRangeChange(start, end) {
       updateReadPosts(start, end);
@@ -299,6 +306,10 @@ export default function Feed<I>({
       }
     },
   );
+
+  useEffect(() => {
+    resetRangeRef.current = resetRange;
+  }, [resetRange]);
 
   const fetchMoreEvent = useEffectEvent(fetchMore);
 
