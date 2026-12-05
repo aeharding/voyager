@@ -1,5 +1,4 @@
-import React from "react";
-
+import Collapsible from "#/features/shared/Collapsible";
 import { getOffsetTop, scrollIntoView } from "#/helpers/dom";
 import { CommentNodeI } from "#/helpers/lemmy";
 import useGetAppScrollable, {
@@ -8,12 +7,11 @@ import useGetAppScrollable, {
 import { OTapToCollapseType } from "#/services/db/types";
 import { useAppDispatch, useAppSelector } from "#/store";
 
-import { type CommentHighlight } from "../Comment";
+import Comment, { type CommentHighlight } from "../Comment";
 import { toggleCommentCollapseState } from "../commentSlice";
 import CommentExpander from "./CommentExpander";
 import CommentHr from "./CommentHr";
 import ContinueThread from "./ContinueThread";
-import FullyCollapsibleComment from "./FullyCollapsibleComment";
 
 export const MAX_COMMENT_DEPTH = 10;
 
@@ -21,16 +19,53 @@ interface CommentTreeProps {
   comment: CommentNodeI;
   highlight?: CommentHighlight;
   first?: boolean;
-  fullyCollapsed?: boolean;
   rootIndex: number;
   baseDepth: number;
+}
+
+interface CommentSubtreeProps {
+  comment: CommentNodeI;
+  highlight?: CommentHighlight;
+  rootIndex: number;
+  baseDepth: number;
+  showMissing: boolean;
+}
+
+function CommentSubtree({
+  comment,
+  highlight,
+  rootIndex,
+  baseDepth,
+  showMissing,
+}: CommentSubtreeProps) {
+  return (
+    <>
+      {comment.children.map((child) => (
+        <CommentTree
+          key={child.comment_view.comment.id}
+          highlight={highlight}
+          comment={child}
+          rootIndex={rootIndex}
+          baseDepth={baseDepth}
+        />
+      ))}
+      {showMissing && comment.missing && comment.missing > 0 ? (
+        <CommentExpander
+          key={`${comment.comment_view.comment.id}--expand`}
+          comment={comment.comment_view}
+          depth={comment.absoluteDepth - baseDepth}
+          absoluteDepth={comment.absoluteDepth}
+          missing={comment.missing}
+        />
+      ) : null}
+    </>
+  );
 }
 
 export default function CommentTree({
   comment,
   highlight,
   first,
-  fullyCollapsed,
   rootIndex,
   baseDepth,
 }: CommentTreeProps) {
@@ -71,15 +106,17 @@ export default function CommentTree({
       <ContinueThread
         depth={comment.absoluteDepth - baseDepth}
         absoluteDepth={comment.absoluteDepth}
-        key={comment.comment_view.comment.id}
-        collapsed={collapsed || fullyCollapsed}
         comment={comment}
       />
     );
   }
 
-  const payload = [
-    <React.Fragment key={comment.comment_view.comment.id}>
+  const hasSubtree =
+    comment.children.length > 0 ||
+    (showMissing && !!comment.missing && comment.missing > 0);
+
+  return (
+    <>
       {!first && (
         <CommentHr
           depth={
@@ -89,7 +126,7 @@ export default function CommentTree({
           }
         />
       )}
-      <FullyCollapsibleComment
+      <Comment
         comment={comment.comment_view}
         highlight={highlight}
         depth={comment.absoluteDepth - baseDepth}
@@ -106,36 +143,21 @@ export default function CommentTree({
           scrollCommentIntoViewIfNeeded(e.target, getAppScrollable());
         }}
         collapsed={collapsed}
-        fullyCollapsed={!!fullyCollapsed}
         rootIndex={rootIndex}
       />
-    </React.Fragment>,
-    ...comment.children.map((comment) => (
-      <CommentTree
-        key={comment.comment_view.comment.id}
-        highlight={highlight}
-        comment={comment}
-        fullyCollapsed={collapsed || fullyCollapsed}
-        rootIndex={rootIndex}
-        baseDepth={baseDepth}
-      />
-    )),
-  ];
-
-  if (showMissing && comment.missing && comment.missing > 0) {
-    payload.push(
-      <CommentExpander
-        key={`${comment.comment_view.comment.id}--expand`}
-        comment={comment.comment_view}
-        depth={comment.absoluteDepth - baseDepth}
-        absoluteDepth={comment.absoluteDepth}
-        missing={comment.missing}
-        collapsed={collapsed || fullyCollapsed}
-      />,
-    );
-  }
-
-  return payload;
+      {hasSubtree && (
+        <Collapsible collapsed={!!collapsed} clampToViewport>
+          <CommentSubtree
+            comment={comment}
+            highlight={highlight}
+            rootIndex={rootIndex}
+            baseDepth={baseDepth}
+            showMissing={showMissing}
+          />
+        </Collapsible>
+      )}
+    </>
+  );
 }
 
 export function scrollCommentIntoViewIfNeeded(
