@@ -1,5 +1,5 @@
 .container {
-  --bottom-padding: max(var(--ion-safe-area-bottom, 0), 16px);
+  --bottom-padding: max(var(--ion-safe-area-bottom, 0px), 16px);
 
   --top-space: 50px;
 
@@ -10,9 +10,15 @@
   display: grid;
   grid-template-rows: max-content 1fr max-content;
 
-  max-height: calc(100vh - var(--ion-safe-area-top, 0) - var(--top-space));
+  max-height: calc(100vh - var(--ion-safe-area-top, 0px) - var(--top-space));
 
-  padding: 0 16px var(--bottom-padding);
+  padding: 0 calc(16px + var(--ion-safe-area-right, 0px)) var(--bottom-padding)
+    calc(16px + var(--ion-safe-area-left, 0px));
+
+  > * {
+    --ion-safe-area-left: 0px;
+    --ion-safe-area-right: 0px;
+  }
 }
 
 .sharedImg {
@@ -51,8 +57,10 @@
 
 .list {
   &:global(.list-inset) {
-    margin-inline-start: 0;
-    margin-inline-end: 0;
+    && {
+      margin-left: 0;
+      margin-right: 0;
+    }
   }
 }
 

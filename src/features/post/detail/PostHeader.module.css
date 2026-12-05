@@ -1,8 +1,6 @@
 .borderlessIonItem {
-  composes: maxWidth from "#/features/shared/shared.module.css";
-
-  --padding-start: 0;
-  --inner-padding-end: 0;
+  --padding-start: 0px;
+  --inner-padding-end: 0px;
 
   --inner-border-width: 0 0 1px 0;
   --background: none; /* TODO is this OK? */
@@ -46,6 +44,8 @@
 }
 
 .container {
+  composes: maxWidth from "#/features/shared/shared.module.css";
+
   width: 100%;
 }
 

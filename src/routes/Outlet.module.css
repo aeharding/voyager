@@ -17,6 +17,31 @@
   /* If empty state or page is shown (not hidden), router outlet (first column) should have max width */
   > div:not(:global(.ion-hide)) ~ ion-router-outlet {
     max-width: 520px;
+    /* First column borders the second column on its trailing edge, not the screen edge */
+    --ion-safe-area-right: 0px;
+  }
+
+  /* Second column borders the first column on its leading edge, not the screen edge */
+  > div:not(:global(.ion-hide)) {
+    --ion-safe-area-left: 0px;
+  }
+
+  [dir="rtl"] & {
+    > div:not(:global(.ion-hide)) ~ ion-router-outlet {
+      --ion-safe-area-right: var(
+        --base-ion-safe-area-right,
+        env(safe-area-inset-right)
+      );
+      --ion-safe-area-left: 0px;
+    }
+
+    > div:not(:global(.ion-hide)) {
+      --ion-safe-area-left: var(
+        --base-ion-safe-area-left,
+        env(safe-area-inset-left)
+      );
+      --ion-safe-area-right: 0px;
+    }
   }
 
   /* First column (main content) */

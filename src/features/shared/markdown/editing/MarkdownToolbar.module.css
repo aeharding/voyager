@@ -32,6 +32,8 @@
   }
 
   width: 100%;
+  padding-left: var(--ion-safe-area-left, 0px);
+  padding-right: var(--ion-safe-area-right, 0px);
   border-top: 1px solid var(--ion-item-border-color);
 
   background: var(--ion-item-background, #fff);

@@ -35,10 +35,10 @@
 }
 
 .filtersToolbar {
-  --ion-safe-area-left: -8px;
-  --ion-safe-area-right: -8px;
-  --padding-start: 0;
-  --padding-end: 0;
+  padding-left: var(--ion-safe-area-left, 0px) !important;
+  padding-right: var(--ion-safe-area-right, 0px) !important;
+  --padding-start: 0px;
+  --padding-end: 0px;
 }
 
 .optionsButton {
