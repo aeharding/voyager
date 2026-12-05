@@ -69,6 +69,8 @@ export default function SlidingItem({
 
   const vibrate = useHapticFeedback();
   const draggingRef = useRef(false);
+  const startYRef = useRef<number | undefined>(undefined);
+  const cleanupRef = useRef<(() => void) | undefined>(undefined);
   const longSwipeTriggerPoint = useAppSelector(
     (state) => state.gesture.swipe.longSwipeTriggerPoint,
   );
@@ -94,10 +96,32 @@ export default function SlidingItem({
 
   const activeActionRef = useRef(activeItemIndex);
 
+  const cancelDrag = () => {
+    cleanupRef.current?.();
+    cleanupRef.current = undefined;
+    draggingRef.current = false;
+    startYRef.current = undefined;
+    activeActionRef.current = 0;
+    setActiveItemIndex(0);
+    dragRef.current?.target.closeOpened();
+  };
+
+  const isDisplacedBelowTouch = (target: HTMLElement) => {
+    const startY = startYRef.current;
+    if (startY === undefined) return false;
+    const rect = target.getBoundingClientRect();
+    return rect.height > 0 && rect.top - startY > 8;
+  };
+
   const onIonDrag = async (e: IonItemSlidingCustomEvent<unknown>) => {
     dragRef.current = e;
 
     if (!draggingRef.current) return;
+
+    if (isDisplacedBelowTouch(e.target)) {
+      cancelDrag();
+      return;
+    }
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const ratio = (e.detail as any).ratio;
@@ -176,11 +200,18 @@ export default function SlidingItem({
   const onDragStopRef = useRef<
     ((e: TouchEvent | MouseEvent) => void) | undefined
   >(undefined);
+  const cancelDragRef = useRef(cancelDrag);
 
   useEffect(() => {
+    cancelDragRef.current = cancelDrag;
     onDragStopRef.current = (e: TouchEvent | MouseEvent) => {
       if (!dragRef.current) return;
       if (!draggingRef.current) return;
+
+      if (isDisplacedBelowTouch(dragRef.current.target)) {
+        cancelDrag();
+        return;
+      }
 
       switch (activeItemIndex) {
         case 1:
@@ -194,28 +225,47 @@ export default function SlidingItem({
 
       dragRef.current.target.closeOpened();
       draggingRef.current = false;
+      startYRef.current = undefined;
+      activeActionRef.current = 0;
     };
   });
 
-  const onDragStart = () => {
+  useEffect(() => {
+    return () => {
+      cleanupRef.current?.();
+      cleanupRef.current = undefined;
+    };
+  }, []);
+
+  const onDragStart = (e: React.TouchEvent | React.MouseEvent) => {
+    cleanupRef.current?.();
+
     draggingRef.current = true;
+    activeActionRef.current = 0;
+    startYRef.current = "touches" in e ? e.touches[0]?.clientY : e.clientY;
 
     setActiveItemIndex(0);
 
-    const onStop = (e: MouseEvent | TouchEvent) => {
+    const onStop = (stopEvent: MouseEvent | TouchEvent) => {
       cleanup();
-      onDragStopRef.current?.(e);
+      onDragStopRef.current?.(stopEvent);
+    };
+
+    const onCancel = () => {
+      cancelDragRef.current();
     };
 
     const cleanup = () => {
       document.removeEventListener("mouseup", onStop);
       document.removeEventListener("touchend", onStop);
+      document.removeEventListener("touchcancel", onCancel);
+      if (cleanupRef.current === cleanup) cleanupRef.current = undefined;
     };
 
+    cleanupRef.current = cleanup;
     document.addEventListener("mouseup", onStop);
     document.addEventListener("touchend", onStop);
-
-    return cleanup;
+    document.addEventListener("touchcancel", onCancel);
   };
 
   const startItems = (() => {
