@@ -10,6 +10,10 @@
     white-space: pre-wrap;
   }
 
+  pre code {
+    white-space: pre;
+  }
+
   code:not(:global(.hljs)) {
     background: var(--lightroom-bg);
     border-radius: 4px;
@@ -18,6 +22,7 @@
   }
 
   pre {
+    overflow-x: auto;
     background: var(--lightroom-bg);
     padding: 8px;
     border-radius: 8px;
