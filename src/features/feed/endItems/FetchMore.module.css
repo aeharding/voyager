@@ -2,6 +2,8 @@
   display: flex;
   flex-direction: column;
   height: 100px;
+  padding-left: var(--ion-safe-area-left, 0px);
+  padding-right: var(--ion-safe-area-right, 0px);
   font-size: 0.875em;
   align-items: center;
   justify-content: center;

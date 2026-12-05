@@ -34,8 +34,8 @@
 .item {
   --ion-item-border-color: transparent;
 
-  --padding-start: 0;
-  --inner-padding-end: 0;
+  --padding-start: 0px;
+  --inner-padding-end: 0px;
 }
 
 .itemUnread {

@@ -1,6 +1,6 @@
 .item {
-  --padding-start: 0;
-  --inner-padding-end: 0;
+  --padding-start: 0px;
+  --inner-padding-end: 0px;
 
   --border-width: 0;
   --border-style: none;

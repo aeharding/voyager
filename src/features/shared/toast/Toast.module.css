@@ -29,7 +29,14 @@
 }
 
 .toast {
-  composes: maxWidth from "#/features/shared/shared.module.css";
+  width: 100%;
+  max-width: calc(
+    700px + var(--ion-safe-area-left, 0px) + var(--ion-safe-area-right, 0px)
+  );
+  padding-left: var(--ion-safe-area-left, 0px);
+  padding-right: var(--ion-safe-area-right, 0px);
+  margin-left: auto;
+  margin-right: auto;
 
   pointer-events: auto;
 

@@ -1,4 +1,6 @@
 .container {
+  composes: maxWidth from "#/features/shared/shared.module.css";
+
   display: flex;
   justify-content: space-around;
   color: var(--ion-color-primary);

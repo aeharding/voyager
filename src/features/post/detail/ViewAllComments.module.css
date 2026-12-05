@@ -1,10 +1,14 @@
 .link {
   position: absolute;
   bottom: 6px;
-  left: 50%;
-  transform: translateX(-50%);
+  left: var(--ion-safe-area-left, 0px);
+  right: var(--ion-safe-area-right, 0px);
+  margin: 0 auto;
   max-width: 700px;
-  width: calc(100% - 1rem);
+  width: calc(
+    100% - var(--ion-safe-area-left, 0px) - var(--ion-safe-area-right, 0px) -
+      1rem
+  );
   background: var(--ion-color-primary);
   color: white;
   text-decoration: none;
