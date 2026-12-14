@@ -13,6 +13,10 @@ publicHoistPattern:
 
 updateConfig:
   ignoreDependencies:
+    # Playwright 1.66.0 ships WebKit 2405 (326835@main), where DOMParser.parseFromString
+    # flushes the caller's microtask queue and breaks Stencil/Ionicons slot hydration.
+    - "@playwright/test"
+    # RR 8 until @ionic/react-router supports it
     - react-router
     - react-router-dom
     # TS 7 until typescript-eslint supports it (typescript-eslint#10940)

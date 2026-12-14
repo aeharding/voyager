@@ -36,11 +36,6 @@ function LocationBridge({ children }: React.PropsWithChildren) {
   return children;
 }
 
-const FUTURE_FLAGS = {
-  v7_startTransition: true,
-  v7_relativeSplatPath: true,
-};
-
 export default function Router({ children }: React.PropsWithChildren) {
   const selectedInstance = useAppSelector(urlSelector) || getDefaultServer();
 
@@ -51,10 +46,7 @@ export default function Router({ children }: React.PropsWithChildren) {
    */
   if (usingMemoryRouter) {
     return (
-      <IonReactMemoryRouter
-        future={FUTURE_FLAGS}
-        initialEntries={[`/posts/${selectedInstance}`]}
-      >
+      <IonReactMemoryRouter initialEntries={[`/posts/${selectedInstance}`]}>
         <LocationBridge>{children}</LocationBridge>
       </IonReactMemoryRouter>
     );
@@ -68,7 +60,7 @@ export default function Router({ children }: React.PropsWithChildren) {
     );
 
   return (
-    <IonReactRouter future={FUTURE_FLAGS}>
+    <IonReactRouter>
       <LocationBridge>{children}</LocationBridge>
     </IonReactRouter>
   );
