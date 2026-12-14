@@ -23,12 +23,13 @@ import { useInModqueue } from "#/routes/pages/shared/ModqueuePage";
 import { useAppSelector } from "#/store";
 
 import { PostProps } from "../Post";
+import PostTitleLink from "../PostTitleLink";
 import PreviewStats from "../PreviewStats";
 import Thumbnail from "./Thumbnail";
 
 import styles from "./CompactPost.module.css";
 
-export default function CompactPost({ post }: PostProps) {
+export default function CompactPost({ post, href }: PostProps) {
   const alwaysShowAuthor = useAppSelector(
     (state) => state.settings.appearance.posts.alwaysShowAuthor,
   );
@@ -76,7 +77,9 @@ export default function CompactPost({ post }: PostProps) {
               </div>
             )}
             <div className={styles.title}>
-              <PostTitleMarkdown>{post.post.name}</PostTitleMarkdown>
+              <PostTitleLink href={href}>
+                <PostTitleMarkdown>{post.post.name}</PostTitleMarkdown>
+              </PostTitleLink>
               {domain && (
                 <>
                   {" "}

@@ -10,6 +10,35 @@ ion-tab-button {
   opacity: 1 !important;
 }
 
+body {
+  /* Snapshot root safe areas because Ionic zeroes --ion-safe-area-* inside modals/overlays */
+  --base-ion-safe-area-top: var(--ion-safe-area-top);
+  --base-ion-safe-area-right: var(--ion-safe-area-right);
+  --base-ion-safe-area-bottom: var(--ion-safe-area-bottom);
+  --base-ion-safe-area-left: var(--ion-safe-area-left);
+}
+
+/* IonItem already applies --ion-safe-area-left/right to its native/inner container,
+   so prevent nested IonItems (e.g. markdown spoilers) from double-padding */
+ion-item > * {
+  --ion-safe-area-left: 0px;
+  --ion-safe-area-right: 0px;
+}
+
+/* Inset lists should stay clear of horizontal safe areas (e.g. iPhone Duo side status bar
+   and iPhone landscape Dynamic Island) while keeping the page background full-bleed.
+   Include .list-ios/.list-md to beat Stencil's scoped stylesheet injected last. */
+ion-list.list-inset.list-ios,
+ion-list.list-inset.list-md {
+  margin-left: calc(16px + var(--ion-safe-area-left, 0px));
+  margin-right: calc(16px + var(--ion-safe-area-right, 0px));
+}
+
+ion-list.list-inset > * {
+  --ion-safe-area-left: 0px;
+  --ion-safe-area-right: 0px;
+}
+
 ion-list.list-inset ion-item {
   --ion-item-background: var(
     --ion-tab-bar-background,
@@ -61,6 +90,9 @@ ion-modal.small {
   --border-radius: 16px;
   --box-shadow:
     0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  padding-left: var(--base-ion-safe-area-left, 0px);
+  padding-right: var(--base-ion-safe-area-right, 0px);
+  box-sizing: border-box;
 
   &.md::part(backdrop) {
     --backdrop-opacity: 0.32 !important;
@@ -177,10 +209,38 @@ ion-action-sheet ion-icon {
   margin: -5px 0;
 }
 
+/* Keep overlays and pull-to-refresh centered within horizontal safe areas */
+ion-refresher {
+  padding-left: var(--ion-safe-area-left, 0px);
+  padding-right: var(--ion-safe-area-right, 0px);
+}
+
+ion-action-sheet .action-sheet-wrapper {
+  /* && beats Stencil's scoped stylesheet (box-sizing: content-box) injected last */
+  && {
+    box-sizing: border-box;
+    padding-left: var(--ion-safe-area-left, 0px);
+    padding-right: var(--ion-safe-area-right, 0px);
+    max-width: calc(
+      var(--max-width) + var(--ion-safe-area-left, 0px) +
+        var(--ion-safe-area-right, 0px)
+    );
+  }
+}
+
+ion-alert {
+  padding-left: var(--ion-safe-area-left, 0px);
+  padding-right: var(--ion-safe-area-right, 0px);
+  box-sizing: border-box;
+}
+
 /* photoswipe */
 
 .pswp__top-bar {
-  top: var(--ion-safe-area-top, 0);
+  top: var(--ion-safe-area-top, 0px);
+  padding-left: var(--ion-safe-area-left, 0px);
+  padding-right: var(--ion-safe-area-right, 0px);
+  box-sizing: border-box;
 }
 
 /* Let IonActionSheet be on top */
@@ -315,11 +375,6 @@ ion-modal.save-as-image-modal {
      app height == viewport height */
   ion-app {
     container: app / size;
-  }
-
-  body {
-    /* Ionic sets --ion-safe-area-top to 0 for the modal component */
-    --base-ion-safe-area-top: var(--ion-safe-area-top);
   }
 
   /* landscape tablets */

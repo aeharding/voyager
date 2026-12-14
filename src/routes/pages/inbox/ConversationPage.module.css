@@ -12,12 +12,18 @@
 }
 
 .messageContainer {
-  composes: maxWidth from "#/features/shared/shared.module.css";
+  width: 100%;
+  max-width: calc(
+    700px + var(--ion-safe-area-left, 0px) + var(--ion-safe-area-right, 0px)
+  );
+  margin-left: auto;
+  margin-right: auto;
 
   display: flex;
   flex-direction: column;
 
-  padding: 0 16px;
+  padding: 0 calc(16px + var(--ion-safe-area-right, 0px)) 0
+    calc(16px + var(--ion-safe-area-left, 0px));
 
   overflow: hidden;
 }

@@ -160,11 +160,13 @@ export const login =
   (baseUrl: string, username: string, password: string, totp?: string) =>
   async (dispatch: AppDispatch) => {
     const client = getClient(baseUrl);
+    await client.connect();
 
     const res = await client.login({
       username_or_email: username,
       // lemmy-ui has maxlength of 60. If we don't clamp too users will complain password won't work
-      password: password.slice(0, 60),
+      password:
+        client.software.name === "lemmy" ? password.slice(0, 60) : password,
       totp_2fa_token: totp || undefined,
     });
 

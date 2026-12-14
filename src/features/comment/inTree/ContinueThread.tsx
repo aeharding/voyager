@@ -1,6 +1,5 @@
 import { IonIcon, IonItem } from "@ionic/react";
 import { chevronForward } from "ionicons/icons";
-import AnimateHeight from "react-animate-height";
 
 import CommentContainer from "#/features/comment/elements/CommentContainer";
 import { PositionedContainer } from "#/features/comment/elements/PositionedContainer";
@@ -13,19 +12,17 @@ import CommentHr from "./CommentHr";
 import commentStyles from "../Comment.module.css";
 import styles from "./ContinueThread.module.css";
 
-interface CommentExpanderProps {
+interface ContinueThreadProps {
   depth: number;
   absoluteDepth?: number;
-  collapsed?: boolean;
   comment: CommentNodeI;
 }
 
 export default function ContinueThread({
   depth,
   absoluteDepth,
-  collapsed,
   comment,
-}: CommentExpanderProps) {
+}: ContinueThreadProps) {
   const { community, id: postId } = useRequiredParams<{
     community: string;
     id: string;
@@ -33,7 +30,7 @@ export default function ContinueThread({
   const buildGeneralBrowseLink = useBuildGeneralBrowseLink();
 
   return (
-    <AnimateHeight duration={200} height={collapsed ? 0 : "auto"}>
+    <>
       <CommentHr depth={depth} />
       <IonItem
         className={commentStyles.commentItem}
@@ -53,6 +50,6 @@ export default function ContinueThread({
           </CommentContainer>
         </PositionedContainer>
       </IonItem>
-    </AnimateHeight>
+    </>
   );
 }

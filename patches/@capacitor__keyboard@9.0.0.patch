@@ -1,8 +1,8 @@
 diff --git a/ios/Sources/KeyboardPlugin/Keyboard.m b/ios/Sources/KeyboardPlugin/Keyboard.m
-index 54a6694fabed1c5ba430ea2514fd26e86a5e933f..53bdfb92f9add156594ee3a8ae671119b3eb90b0 100644
+index 72cfe2f..7729488 100644
 --- a/ios/Sources/KeyboardPlugin/Keyboard.m
 +++ b/ios/Sources/KeyboardPlugin/Keyboard.m
-@@ -211,7 +211,7 @@ double stageManagerOffset;
+@@ -212,7 +212,7 @@ double stageManagerOffset;
  
  - (void)onKeyboardWillHide:(NSNotification *)notification
  {
@@ -11,7 +11,7 @@ index 54a6694fabed1c5ba430ea2514fd26e86a5e933f..53bdfb92f9add156594ee3a8ae671119
    [self resetScrollView];
    hideTimer = [NSTimer scheduledTimerWithTimeInterval:0 repeats:NO block:^(NSTimer * _Nonnull timer) {
      [self.bridge triggerWindowJSEventWithEventName:@"keyboardWillHide"];
-@@ -253,8 +253,7 @@ double stageManagerOffset;
+@@ -254,8 +254,7 @@ double stageManagerOffset;
      height = 0.0;
    }
  
@@ -21,7 +21,7 @@ index 54a6694fabed1c5ba430ea2514fd26e86a5e933f..53bdfb92f9add156594ee3a8ae671119
    [self resetScrollView];
  
    NSString * data = [NSString stringWithFormat:@"{ 'keyboardHeight': %d }", (int)height];
-@@ -328,7 +327,7 @@ double stageManagerOffset;
+@@ -329,7 +328,7 @@ double stageManagerOffset;
          height = screenHeight - paddingBottom;
      }
      

@@ -3,6 +3,8 @@
   bottom: 0;
   right: 0;
   left: 0;
+  padding-left: var(--ion-safe-area-left, 0px);
+  padding-right: var(--ion-safe-area-right, 0px);
 
   max-height: 100%;
 
@@ -22,7 +24,7 @@
   width: 100%;
 
   padding: 1rem;
-  padding-bottom: calc(1rem + var(--ion-safe-area-bottom, 0));
+  padding-bottom: calc(1rem + var(--ion-safe-area-bottom, 0px));
 
   color: white;
   background: none;

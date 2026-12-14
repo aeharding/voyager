@@ -42,7 +42,10 @@ and I can't find a better solution 🤷‍♂️ */
    */
   && {
     position: absolute;
-    inset: 0;
+    top: 0;
+    bottom: 0;
+    left: var(--ion-safe-area-left, 0px);
+    right: var(--ion-safe-area-right, 0px);
 
     padding-top: 5px !important;
 
@@ -67,6 +70,8 @@ and I can't find a better solution 🤷‍♂️ */
     --ion-toolbar-background,
     var(--ion-background-color-step-50, #f7f7f7)
   );
+  padding-left: var(--ion-safe-area-left, 0px);
+  padding-right: var(--ion-safe-area-right, 0px);
 }
 
 .communitySearchbar {

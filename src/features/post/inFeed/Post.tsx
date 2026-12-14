@@ -35,6 +35,7 @@ export interface PostProps {
   post: PostView;
 
   className?: string;
+  href?: string;
 }
 
 function Post(props: PostProps) {
@@ -95,19 +96,31 @@ function Post(props: PostProps) {
     filterEvents,
   });
 
-  const postBody = (() => {
-    switch (postAppearance) {
-      case "large":
-        return <LargePost {...props} post={potentialPost ?? props.post} />;
-      case "compact":
-        return <CompactPost {...props} post={potentialPost ?? props.post} />;
-    }
-  })();
-
   const openPostProps = useOpenPostInSecondColumnIfNeededProps(
     props.post.post,
     props.post.community,
   );
+
+  const postBody = (() => {
+    switch (postAppearance) {
+      case "large":
+        return (
+          <LargePost
+            {...props}
+            post={potentialPost ?? props.post}
+            href={openPostProps.routerLink}
+          />
+        );
+      case "compact":
+        return (
+          <CompactPost
+            {...props}
+            post={potentialPost ?? props.post}
+            href={openPostProps.routerLink}
+          />
+        );
+    }
+  })();
 
   return (
     <AnimateHeight

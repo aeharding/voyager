@@ -6,6 +6,9 @@
   left: 0;
   z-index: 100;
 
+  padding-left: var(--ion-safe-area-left, 0px);
+  padding-right: var(--ion-safe-area-right, 0px);
+
   background: rgba(0, 0, 0, 0.2);
 
   :global(.ion-palette-dark) & {
@@ -31,9 +34,8 @@
   }
 
   background: var(--background);
-  width: 100%;
   max-width: 500px;
-  width: calc(100vw - 2rem);
+  width: calc(100% - 2rem);
   min-height: 175px;
   max-height: 450px;
   overflow: auto;

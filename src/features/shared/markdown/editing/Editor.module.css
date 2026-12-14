@@ -26,7 +26,8 @@
   background: none;
   resize: none;
   outline: 0;
-  padding: 16px;
+  padding: 16px calc(16px + var(--ion-safe-area-right, 0px)) 16px
+    calc(16px + var(--ion-safe-area-left, 0px));
 
   min-height: 200px;
 

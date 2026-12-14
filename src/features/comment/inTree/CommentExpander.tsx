@@ -1,7 +1,6 @@
 import { IonIcon, IonItem, IonSpinner } from "@ionic/react";
 import { chevronDown } from "ionicons/icons";
 import { use, useState } from "react";
-import AnimateHeight from "react-animate-height";
 import { CommentView } from "threadiverse";
 
 import CommentContainer from "#/features/comment/elements/CommentContainer";
@@ -28,7 +27,6 @@ interface CommentExpanderProps {
   absoluteDepth: number;
   comment: CommentView;
   missing: number;
-  collapsed?: boolean;
 }
 
 export default function CommentExpander({
@@ -36,7 +34,6 @@ export default function CommentExpander({
   absoluteDepth,
   comment,
   missing,
-  collapsed,
 }: CommentExpanderProps) {
   const presentToast = useAppToast();
   const { appendComments, getComments } = use(CommentsContext);
@@ -115,7 +112,7 @@ export default function CommentExpander({
   }
 
   return (
-    <AnimateHeight duration={200} height={collapsed ? 0 : "auto"}>
+    <>
       <CommentHr depth={depth + 1} />
       <IonItem
         className={commentStyles.commentItem}
@@ -136,6 +133,6 @@ export default function CommentExpander({
           </CommentContainer>
         </PositionedContainer>
       </IonItem>
-    </AnimateHeight>
+    </>
   );
 }

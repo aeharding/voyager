@@ -2,11 +2,11 @@ import { IonContent } from "@ionic/react";
 
 import { cx } from "#/helpers/css";
 
-import sharedStyles from "./shared.module.css";
+import styles from "./AppContent.module.css";
 
 export function MaxWidthContainer(props: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div {...props} className={cx(sharedStyles.maxWidth, props.className)} />
+    <div {...props} className={cx(styles.maxWidthSafeArea, props.className)} />
   );
 }
 

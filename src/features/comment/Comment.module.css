@@ -1,8 +1,8 @@
 .commentItem {
   scroll-margin-bottom: 35vh;
 
-  --padding-start: 0;
-  --inner-padding-end: 0;
+  --padding-start: 0px;
+  --inner-padding-end: 0px;
   --border-style: none;
   --min-height: 0;
 }

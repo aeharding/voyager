@@ -1,12 +1,21 @@
 .hrContainer {
-  composes: maxWidth from "#/features/shared/shared.module.css";
+  width: 100%;
+  max-width: calc(
+    700px + var(--ion-safe-area-left, 0px) + var(--ion-safe-area-right, 0px)
+  );
+  margin-left: auto;
+  margin-right: auto;
 
   position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
   z-index: 100;
 
-  padding-left: calc(0.5rem + calc(calc(var(--sv-depth) - 1) * 10px));
+  padding-left: calc(
+    var(--ion-safe-area-left, 0px) + 0.5rem +
+      calc(calc(var(--sv-depth) - 1) * 10px)
+  );
+  padding-right: var(--ion-safe-area-right, 0px);
 }
 
 .hr {

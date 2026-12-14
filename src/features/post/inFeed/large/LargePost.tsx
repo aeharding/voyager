@@ -21,12 +21,13 @@ import { useInModqueue } from "#/routes/pages/shared/ModqueuePage";
 import { useAppSelector } from "#/store";
 
 import { PostProps } from "../Post";
+import PostTitleLink from "../PostTitleLink";
 import PreviewStats from "../PreviewStats";
 import LargePostContents from "./LargePostContents";
 
 import styles from "./LargePost.module.css";
 
-export default function LargePost({ post }: PostProps) {
+export default function LargePost({ post, href }: PostProps) {
   const showVotingButtons = useAppSelector(
     (state) => state.settings.appearance.large.showVotingButtons,
   );
@@ -82,7 +83,9 @@ export default function LargePost({ post }: PostProps) {
           )}
 
           <div className={styles.title}>
-            <PostTitleMarkdown>{post.post.name}</PostTitleMarkdown>
+            <PostTitleLink href={href}>
+              <PostTitleMarkdown>{post.post.name}</PostTitleMarkdown>
+            </PostTitleLink>
             <PostBadges post={post} />
           </div>
         </div>

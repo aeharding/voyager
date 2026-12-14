@@ -4,6 +4,35 @@ import { Virtualizer, VList } from "virtua";
 
 import { useAppPageVListHandleRef } from "./AppPage";
 
+// Keep earlier items stacked above later ones so that when a preceding item is
+// removed (e.g. a collapsed hidden post), the next item stays visually and
+// interactively on top until virtua's ResizeObserver shifts subsequent items.
+const MAX_ITEM_Z_INDEX = 1_000_000;
+
+function withItemZIndex(style: React.CSSProperties, index: number) {
+  return {
+    ...style,
+    zIndex: style.zIndex ?? Math.max(0, MAX_ITEM_Z_INDEX - index),
+  };
+}
+
+/**
+ * Default item wrapper for AppVList with descending z-index within VList's
+ * isolated `contain: strict` stacking context.
+ */
+export function StackedVirtuaItem({
+  children,
+  index,
+  style,
+  ref,
+}: CustomItemComponentProps) {
+  return (
+    <div ref={ref} style={withItemZIndex(style, index)}>
+      {children}
+    </div>
+  );
+}
+
 /**
  * Add data-index to each item for programmatic scrolling
  */
@@ -14,7 +43,7 @@ export function IndexedVirtuaItem({
   ref,
 }: CustomItemComponentProps) {
   return (
-    <div ref={ref} style={style} data-index={index}>
+    <div ref={ref} style={withItemZIndex(style, index)} data-index={index}>
       {children}
     </div>
   );
@@ -38,11 +67,12 @@ export function findEndIndex(virtuaRef: VListHandle) {
 
 export function AppVList({
   ref,
+  item = StackedVirtuaItem,
   ...props
 }: React.ComponentProps<typeof VList>) {
   const virtuaRef = useAppPageVListHandleRef();
 
-  return <VList {...props} ref={useMergedRef(virtuaRef, ref)} />;
+  return <VList item={item} {...props} ref={useMergedRef(virtuaRef, ref)} />;
 }
 
 export function AppVirtualizer({

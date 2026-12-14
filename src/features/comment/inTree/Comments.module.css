@@ -3,21 +3,20 @@
   height: 100%;
 }
 
-.center {
+.spinner {
   position: relative;
   padding: 4rem 0 4rem;
-  left: 50%;
+  left: calc(
+    50% + (var(--ion-safe-area-left, 0px) - var(--ion-safe-area-right, 0px)) / 2
+  );
   transform: translateX(-50%);
-}
-
-.spinner {
-  composes: center;
 
   opacity: 0.7;
 }
 
 .empty {
-  composes: center;
+  padding: 4rem var(--ion-safe-area-right, 0px) 4rem
+    var(--ion-safe-area-left, 0px);
 
   display: flex;
   flex-direction: column;
