@@ -1,11 +1,11 @@
 overrides:
-  "@ionic/core": npm:voyager-ionic-core@9.0.9
+  "@ionic/core": npm:voyager-ionic-core@9.1.0
 
 patchedDependencies:
-  "@capacitor/android@^9.0.0": patches/@capacitor__android@9.0.0.patch
+  "@capacitor/android@^9.2.0": patches/@capacitor__android@9.2.0.patch
   "@capacitor/haptics": patches/@capacitor__haptics.patch
   "@capacitor/keyboard@^9.0.0": patches/@capacitor__keyboard@9.0.0.patch
-  editate@0.6.27: patches/editate@0.6.27.patch
+  editate@0.7.3: patches/editate@0.7.3.patch
   openapi-fetch: patches/openapi-fetch.patch
 
 publicHoistPattern:
@@ -13,6 +13,10 @@ publicHoistPattern:
 
 updateConfig:
   ignoreDependencies:
+    # Playwright 1.66.0 ships WebKit 2405 (326835@main), where DOMParser.parseFromString
+    # flushes the caller's microtask queue and breaks Stencil/Ionicons slot hydration.
+    - "@playwright/test"
+    # RR 8 until @ionic/react-router supports it
     - react-router
     - react-router-dom
     # TS 7 until typescript-eslint supports it (typescript-eslint#10940)

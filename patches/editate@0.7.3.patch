@@ -1,0 +1,2737 @@
+diff --git a/lib/index.cjs b/lib/index.cjs
+index 390b7bfa5fa617c96d72879b089fae70caae987e..47e691ef342bbf06257e2f0f3716b3e083c3d62d 100644
+--- a/lib/index.cjs
++++ b/lib/index.cjs
+@@ -2,7 +2,7 @@ Object.defineProperty(exports, Symbol.toStringTag, {
+     value: "Module"
+ });
+ 
+-var {min: t, max: e} = Math, {keys: n, is: r} = Object, o = t => "string" == typeof t, c = t => "function" == typeof t, s = c(queueMicrotask) ? queueMicrotask : t => {
++var {min: t, max: e} = Math, {keys: n, is: o} = Object, r = t => "string" == typeof t, s = t => "function" == typeof t, c = s(queueMicrotask) ? queueMicrotask : t => {
+     Promise.resolve().then(t);
+ }, i = t => "text" in t, l = t => "children" in t, f = t => t.some(l), u = new WeakMap, a = t => {
+     if (l(t)) {
+@@ -11,8 +11,8 @@ var {min: t, max: e} = Math, {keys: n, is: r} = Object, o = t => "string" == typ
+             const {children: n} = t;
+             e = 0;
+             for (let t = 0; t < n.length; t++) {
+-                const r = n[t];
+-                e += a(r), 0 !== t && l(r) && e++;
++                const o = n[t];
++                e += a(o), 0 !== t && l(o) && e++;
+             }
+             u.set(t, e);
+         }
+@@ -20,36 +20,36 @@ var {min: t, max: e} = Math, {keys: n, is: r} = Object, o = t => "string" == typ
+     }
+     return i(t) ? t.text.length : 1;
+ }, p = ({children: t}, e, n) => {
+-    for (let r = 0; r < t.length; r++) {
+-        const o = t[r], c = l(o), s = a(o);
+-        if (e < s || e === s && (c || n || !s)) return [ o, e, r ];
+-        e -= s, c && e--;
++    for (let o = 0; o < t.length; o++) {
++        const r = t[o], s = l(r), c = a(r);
++        if (e < c || e === c && (s || n || !c)) return [ r, e, o ];
++        e -= c, s && e--;
+     }
+     return null;
+ }, d = (t, e) => {
+     const n = [];
+-    let r;
+-    for (;(r = p(t, e)) && l(r[0]); ) e = r[1], t = r[0], n.push(r[2]);
++    let o;
++    for (;(o = p(t, e)) && l(o[0]); ) e = o[1], t = o[0], n.push(o[2]);
+     return [ t, e, n ];
+ }, y = (t, e, n) => {
+-    const [r, o, c] = d(t, e), s = p(r, o, n);
+-    return s ? (c.push(s[2]), [ s[0], s[1], c ]) : null;
++    const [o, r, s] = d(t, e), c = p(o, r, n);
++    return c ? (s.push(c[2]), [ c[0], c[1], s ]) : null;
+ }, x = (t, e) => {
+     let n = 0;
+-    for (const r of t.children) {
+-        if (r === e) return n;
+-        if (l(r)) {
+-            const t = x(r, e);
++    for (const o of t.children) {
++        if (o === e) return n;
++        if (l(o)) {
++            const t = x(o, e);
+             if (null != t) return n + t;
+             n++;
+         }
+-        n += a(r);
++        n += a(o);
+     }
+     return null;
+ }, h = (t, e, n = !0) => {
+-    const r = t.children, o = p(t, e);
+-    if (!o) {
+-        const e = r[r.length - 1];
++    const o = t.children, r = p(t, e);
++    if (!r) {
++        const e = o[o.length - 1];
+         return [ t, {
+             ...t,
+             children: n && i(e) ? [ {
+@@ -58,20 +58,20 @@ var {min: t, max: e} = Math, {keys: n, is: r} = Object, o = t => "string" == typ
+             } ] : []
+         } ];
+     }
+-    const [c, s, f] = o, u = r.slice(0, f), a = r.slice(f + 1);
+-    if (l(c)) {
+-        const [t, e] = h(c, s, n);
++    const [s, c, f] = r, u = o.slice(0, f), a = o.slice(f + 1);
++    if (l(s)) {
++        const [t, e] = h(s, c, n);
+         u.push(t), a.unshift(e);
+-    } else if (i(c)) {
+-        const t = c.text.slice(0, s), e = c.text.slice(s);
++    } else if (i(s)) {
++        const t = s.text.slice(0, c), e = s.text.slice(c);
+         !t && u.length || u.push({
+-            ...c,
++            ...s,
+             text: t
+         }), (e || n && !a.length) && a.unshift({
+-            ...c,
++            ...s,
+             text: e
+         });
+-    } else a.unshift(c);
++    } else a.unshift(s);
+     return [ {
+         ...t,
+         children: u
+@@ -80,47 +80,47 @@ var {min: t, max: e} = Math, {keys: n, is: r} = Object, o = t => "string" == typ
+         children: a
+     } ];
+ }, g = (t, [e, n]) => {
+-    for (const r of e) {
+-        for (let e = 0; e < r; e++) n += a(t.children[e]) + 1;
+-        t = t.children[r];
++    for (const o of e) {
++        for (let e = 0; e < o; e++) n += a(t.children[e]) + 1;
++        t = t.children[o];
+     }
+     return n;
+ }, m = (t, e) => {
+-    const [, n, r] = d(t, e);
+-    return [ r, n ];
++    const [, n, o] = d(t, e);
++    return [ o, n ];
+ }, k = (t, [e, n]) => [ g(t, e), g(t, n) ];
+ 
+-function* v(n, [r, o]) {
+-    if (r > o || !l(n)) return;
+-    const c = p(n, r) || p(n, r, !0);
+-    if (c) {
+-        let s = r - c[1], i = c[2];
++function* v(n, [o, r]) {
++    if (o > r || !l(n)) return;
++    const s = p(n, o) || p(n, o, !0);
++    if (s) {
++        let c = o - s[1], i = s[2];
+         const f = n.children, u = f.length;
+-        for (;s <= o && i < u; ) {
+-            const n = f[i], c = a(n);
+-            yield [ n, s, i, [ e(r - s, 0), t(o - s, c) ] ], i++, s += c, l(n) && s++;
++        for (;c <= r && i < u; ) {
++            const n = f[i], s = a(n);
++            yield [ n, c, i, [ e(o - c, 0), t(r - c, s) ] ], i++, c += s, l(n) && c++;
+         }
+     }
+ }
+ 
+-function* w(t, e) {
+-    if (!l(t) || f(t.children)) for (const [n, r, , o] of v(t, e)) for (const t of w(n, o)) t[1] += r, 
++function* _(t, e) {
++    if (!l(t) || f(t.children)) for (const [n, o, , r] of v(t, e)) for (const t of _(n, r)) t[1] += o, 
+     yield t; else yield [ t, 0, e ];
+ }
+ 
+-function* _(t, e) {
+-    if (l(t)) for (const [n, r, , o] of v(t, e)) for (const t of _(n, o)) t[1] += r, 
++function* w(t, e) {
++    if (l(t)) for (const [n, o, , r] of v(t, e)) for (const t of w(n, r)) t[1] += o, 
+     yield t; else yield [ t, 0, e ];
+ }
+ 
+-var b = (e, n = 0, r = 1 / 0, o) => {
+-    let c = "", s = n;
+-    for (const [t, l, [f, u]] of _(e, [ n, r ])) {
+-        for (let t = l - s; t > 0; t--) c += "\n";
+-        i(t) ? c += t.text.slice(f, u) : o && f < u && (c += o(t)), s = l + a(t);
++var b = (e, n = 0, o = 1 / 0, r) => {
++    let s = "", c = n;
++    for (const [t, l, [f, u]] of w(e, [ n, o ])) {
++        for (let t = l - c; t > 0; t--) s += "\n";
++        i(t) ? s += t.text.slice(f, u) : r && f < u && (s += r(t)), c = l + a(t);
+     }
+-    for (let i = t(r, a(e)) - s; i > 0; i--) c += "\n";
+-    return c;
++    for (let i = t(o, a(e)) - c; i > 0; i--) s += "\n";
++    return s;
+ }, M = (t, e, n) => e >= n ? [] : h(h(t, n)[0], e)[1].children, T = ([t, e]) => t > e ? [ e, t ] : [ t, e ], E = ([t, e]) => t === e, S = ([t, e], n) => n ? t < e : t <= e, O = (t, e, n) => t.split("\n").map(t => ({
+     ...n,
+     children: [ {
+@@ -128,60 +128,60 @@ var b = (e, n = 0, r = 1 / 0, o) => {
+         text: t
+     } ]
+ })), A = "delete", R = "insert_text", D = "insert_node", L = "format", B = ({type: t}) => t !== R && t !== A, I = (t, e) => {
+-    const o = n(t);
+-    return o.length === n(e).length && o.every(n => n in e && ("text" === n || r(t[n], e[n])));
+-}, P = t => {
++    const r = n(t);
++    return r.length === n(e).length && r.every(n => n in e && ("text" === n || o(t[n], e[n])));
++}, N = t => {
+     const e = [];
+     let n;
+-    for (let r of t) {
+-        if (i(r)) {
+-            if (!r.text) continue;
+-            n && i(n) && I(n, r) && (r = {
++    for (let o of t) {
++        if (i(o)) {
++            if (!o.text) continue;
++            n && i(n) && I(n, o) && (o = {
+                 ...n,
+-                text: n.text + r.text
++                text: n.text + o.text
+             }, e.pop());
+         }
+-        e.push(n = r);
++        e.push(n = o);
+     }
+     return e.length ? e : t.slice(-1);
+-}, H = (t, e) => {
+-    const n = t.length - 1, r = t.concat(e);
++}, P = (t, e) => {
++    const n = t.length - 1, o = t.concat(e);
+     if (n >= 0 && e.length) {
+-        const e = l(r[n]);
+-        if (e === l(r[n + 1])) {
+-            if (!e) return t.slice(0, n).concat(P(r.slice(n)));
+-            r.splice(n, 2, N(r.slice(n, n + 2)));
++        const e = l(o[n]);
++        if (e === l(o[n + 1])) {
++            if (!e) return t.slice(0, n).concat(N(o.slice(n)));
++            o.splice(n, 2, H(o.slice(n, n + 2)));
+         }
+     }
+-    return r.length || r.push({
++    return o.length || o.push({
+         text: ""
+-    }), r;
+-}, N = t => ({
++    }), o;
++}, H = t => ({
+     ...t[0],
+-    children: t.reduce((t, e) => H(t, e.children), [])
+-}), W = (t, {range: e, depth: n = -1}, r) => {
+-    const o = E(e), c = (t, e) => n < 0 ? !!(t & 1 << -n - 1) : n === e, s = (t, e, n, f) => {
++    children: t.reduce((t, e) => P(t, e.children), [])
++}), W = (t, {range: e, depth: n = -1}, o) => {
++    const r = E(e), s = (t, e) => n < 0 ? !!(t & 1 << -n - 1) : n === e, c = (t, e, n, f) => {
+         let u = 0, p = !1, d = 0, y = 0;
+         const x = [];
+-        for (const [g, m, k, w] of v(t, e)) {
++        for (const [g, m, k, _] of v(t, e)) {
+             x.length || (d = k);
+-            const t = S(w, a(g)), e = f + m;
++            const t = S(_, a(g)), e = f + m;
+             let h = g;
+             if (l(g)) {
+                 let t;
+-                [h, t] = s(g, w, n + 1, e), u |= t << 1;
+-            } else if ((t || o) && (u |= 2), t && c(1, n + 1)) {
+-                const [t, o] = w, c = [ e + t, e + o ];
++                [h, t] = c(g, _, n + 1, e), u |= t << 1;
++            } else if ((t || r) && (u |= 2), t && s(1, n + 1)) {
++                const [t, r] = _, s = [ e + t, e + r ];
+                 i(g) ? (t > 0 && x.push({
+                     ...g,
+                     text: g.text.slice(0, t)
+-                }), h = r({
++                }), h = o({
+                     ...g,
+-                    text: g.text.slice(t, o)
+-                }, n + 1, c), o < g.text.length && (x.push(h), h = {
++                    text: g.text.slice(t, r)
++                }, n + 1, s), r < g.text.length && (x.push(h), h = {
+                     ...g,
+-                    text: g.text.slice(o)
+-                })) : h = r(g, n + 1, c);
++                    text: g.text.slice(r)
++                })) : h = o(g, n + 1, s);
+             }
+             h !== g && (p = !0), x.push(h), y = k;
+         }
+@@ -190,34 +190,34 @@ var b = (e, n = 0, r = 1 / 0, o) => {
+             const {children: e} = t, n = e.slice(0, d).concat(x, e.slice(y + 1));
+             h = {
+                 ...t,
+-                children: P(n)
++                children: N(n)
+             };
+         }
+-        return c(u, n) && (h = r(h, n, [ f + e[0], f + e[1] ])), [ h, u ];
++        return s(u, n) && (h = o(h, n, [ f + e[0], f + e[1] ])), [ h, u ];
+     };
+-    return s(t, e, 0, 0)[0];
+-}, C = (t, e, n, r) => {
+-    const o = !r.length, [c, s] = h(t, e, o), i = e < n ? h(t, n, o)[1] : s, l = f(r);
+-    return l !== f(t.children) && (r = l ? N(r).children : [ {
+-        children: r
++    return c(t, e, 0, 0)[0];
++}, C = (t, e, n, o) => {
++    const r = !o.length, [s, c] = h(t, e, r), i = e < n ? h(t, n, r)[1] : c, l = f(o);
++    return l !== f(t.children) && (o = l ? H(o).children : [ {
++        children: o
+     } ]), {
+         ...t,
+-        children: H(H(c.children, r), i.children)
++        children: P(P(s.children, o), i.children)
+     };
+ }, F = (t, e) => e >= 0 && e <= a(t), U = (t, e) => e.reduce((t, e) => z(t, e), t), z = (t, e, n) => {
+     switch (e.type) {
+       case A:
+         {
+-            const [n, r] = e.range;
+-            if (t >= n) return r >= t ? n : t + n - r;
++            const [n, o] = e.range;
++            if (t >= n) return o >= t ? n : t + n - o;
+             break;
+         }
+ 
+       case R:
+       case D:
+         {
+-            const {at: r} = e;
+-            if (n ? t > r : t >= r) return t + (e.type === R ? e.text.length : a({
++            const {at: o} = e;
++            if (n ? t > o : t >= o) return t + (e.type === R ? e.text.length : a({
+                 children: e.fragment
+             }));
+             break;
+@@ -228,37 +228,37 @@ var b = (e, n = 0, r = 1 / 0, o) => {
+     switch (n.type) {
+       case A:
+         {
+-            const [r, o] = n.range;
+-            V(t, n.range) && r < o && (t = C(t, r, o, []), e = q(e, n));
++            const [o, r] = n.range;
++            V(t, n.range) && o < r && (t = C(t, o, r, []), e = q(e, n));
+             break;
+         }
+ 
+       case R:
+         {
+-            const {at: r, text: o} = n;
+-            if (F(t, r) && o) {
+-                const [c, s] = d(t, r), l = p(c, s, !0);
+-                t = C(t, r, r, O(o, l && i(l[0]) ? l[0] : void 0, c)), e = q(e, n);
++            const {at: o, text: r} = n;
++            if (F(t, o) && r) {
++                const [s, c] = d(t, o), l = p(s, c, !0);
++                t = C(t, o, o, O(r, l && i(l[0]) ? l[0] : void 0, s)), e = q(e, n);
+             }
+             break;
+         }
+ 
+       case D:
+         {
+-            const {at: r, fragment: o} = n;
+-            F(t, r) && o.length && (t = C(t, r, r, o), e = q(e, n));
++            const {at: o, fragment: r} = n;
++            F(t, o) && r.length && (t = C(t, o, o, r), e = q(e, n));
+             break;
+         }
+ 
+       case L:
+         {
+-            const {range: e, key: r, value: o, depth: c} = n;
+-            "text" !== r && ("children" !== r || 0 === c) && V(t, e) && e[0] <= e[1] && (t = W(t, n, t => {
+-                if (void 0 !== o) return {
++            const {range: e, key: o, value: r, depth: s} = n;
++            "text" !== o && ("children" !== o || 0 === s) && V(t, e) && e[0] <= e[1] && (t = W(t, n, t => {
++                if (void 0 !== r) return {
+                     ...t,
+-                    [r]: o
++                    [o]: r
+                 };
+-                const {[r]: e, ...n} = t;
++                const {[o]: e, ...n} = t;
+                 return n;
+             }));
+             break;
+@@ -280,32 +280,32 @@ var b = (e, n = 0, r = 1 / 0, o) => {
+       case R:
+       case D:
+         {
+-            const {at: n} = e, r = [ {
++            const {at: n} = e, o = [ {
+                 type: A,
+                 range: [ n, z(n, e) ]
+-            } ], [o] = d(t, n);
+-            return a(o) || r.push({
++            } ], [r] = d(t, n);
++            return a(r) || o.push({
+                 type: D,
+                 at: n,
+-                fragment: o.children
+-            }), r;
++                fragment: r.children
++            }), o;
+         }
+ 
+       case L:
+         {
+-            const {key: n} = e, o = [];
+-            let c;
+-            return W(t, e, (t, e, s) => {
++            const {key: n} = e, r = [];
++            let s;
++            return W(t, e, (t, e, c) => {
+                 const i = t[n];
+-                return c && c.depth === e && r(c.value, i) && s[0] - c.range[1] <= 1 && (s = [ c.range[0], s[1] ], 
+-                o.pop()), c = {
++                return s && s.depth === e && o(s.value, i) && c[0] - s.range[1] <= 1 && (c = [ s.range[0], c[1] ], 
++                r.pop()), s = {
+                     type: L,
+-                    range: s,
++                    range: c,
+                     key: n,
+                     value: i,
+                     depth: e
+-                }, o.push(c), t;
+-            }), o;
++                }, r.push(s), t;
++            }), r;
+         }
+ 
+       default:
+@@ -317,63 +317,63 @@ function* j(t, e = T(t.selection)) {
+     if (E(e)) {
+         const n = y(t.doc, e[0])?.[0];
+         n && (yield n);
+-    } else for (const [n, , r] of _(t.doc, e)) S(r, a(n)) && (yield n);
++    } else for (const [n, , o] of w(t.doc, e)) S(o, a(n)) && (yield n);
+ }
+ 
+ function* X(t, e = T(t.selection)) {
+     const n = t.doc;
+     if (E(e)) {
+-        const [t, r] = d(n, e[0]);
+-        yield [ t, e[0] - r, [ r, r ] ];
+-    } else for (const r of w(n, e)) S(r[2], a(r[0])) && (yield r);
++        const [t, o] = d(n, e[0]);
++        yield [ t, e[0] - o, [ o, o ] ];
++    } else for (const o of _(n, e)) S(o[2], a(o[0])) && (yield o);
+ }
+ 
+ function* Y(t, [e, n]) {
+     if (e >= n) return void (yield [ e, n ]);
+-    let r = e;
+-    for (const [o, c, s] of _(t.doc, [ e, n ])) !i(o) && S(s, a(o)) && (r < c && (yield [ r, c ]), 
+-    r = c + 1);
+-    r < n && (yield [ r, n ]);
++    let o = e;
++    for (const [r, s, c] of w(t.doc, [ e, n ])) !i(r) && S(c, a(r)) && (o < s && (yield [ o, s ]), 
++    o = s + 1);
++    o < n && (yield [ o, n ]);
+ }
+ 
+-var Z = t => 3 === t.nodeType, K = t => 1 === t.nodeType, Q = t => 8 === t.nodeType, $ = new Map([ [ "BR", 1 ], [ "WBR", 1 ], [ "AREA", 2 ], [ "BASE", 2 ], [ "DATALIST", 2 ], [ "HEAD", 2 ], [ "LINK", 2 ], [ "META", 2 ], [ "RP", 2 ], [ "SCRIPT", 2 ], [ "STYLE", 2 ], [ "TEMPLATE", 2 ], [ "TITLE", 2 ], [ "COLGROUP", 2 ], [ "HR", 3 ], [ "AUDIO", 3 ], [ "CANVAS", 3 ], [ "EMBED", 3 ], [ "IFRAME", 3 ], [ "IMG", 3 ], [ "OBJECT", 3 ], [ "PICTURE", 3 ], [ "VIDEO", 3 ], [ "svg", 3 ], [ "math", 3 ], [ "BUTTON", 3 ], [ "INPUT", 3 ], [ "METER", 3 ], [ "PROGRESS", 3 ], [ "SELECT", 3 ], [ "TEXTAREA", 3 ] ]), tt = new Set([ "DIV", "H1", "H2", "H3", "H4", "H5", "H6", "P", "PRE", "LI", "DT", "DD", "TH", "TD" ]), et = t => tt.has(t.tagName), nt = (t, e) => t.compareDocumentPosition(e), rt = t => t.ownerDocument, ot = t => rt(t).getSelection(), ct = (t, e) => {
++var Z = t => 3 === t.nodeType, K = t => 1 === t.nodeType, Q = t => 8 === t.nodeType, $ = new Map([ [ "BR", 1 ], [ "WBR", 1 ], [ "AREA", 2 ], [ "BASE", 2 ], [ "DATALIST", 2 ], [ "HEAD", 2 ], [ "LINK", 2 ], [ "META", 2 ], [ "RP", 2 ], [ "SCRIPT", 2 ], [ "STYLE", 2 ], [ "TEMPLATE", 2 ], [ "TITLE", 2 ], [ "COLGROUP", 2 ], [ "HR", 3 ], [ "AUDIO", 3 ], [ "CANVAS", 3 ], [ "EMBED", 3 ], [ "IFRAME", 3 ], [ "IMG", 3 ], [ "OBJECT", 3 ], [ "PICTURE", 3 ], [ "VIDEO", 3 ], [ "svg", 3 ], [ "math", 3 ], [ "BUTTON", 3 ], [ "INPUT", 3 ], [ "METER", 3 ], [ "PROGRESS", 3 ], [ "SELECT", 3 ], [ "TEXTAREA", 3 ] ]), tt = new Set([ "DIV", "H1", "H2", "H3", "H4", "H5", "H6", "P", "PRE", "LI", "DT", "DD", "TH", "TD" ]), et = t => tt.has(t.tagName), nt = (t, e) => t.compareDocumentPosition(e), ot = t => t.ownerDocument, rt = t => ot(t).getSelection(), st = (t, e) => {
+     if (t.rangeCount) {
+         const n = t.getRangeAt(0);
+         if (e.contains(n.commonAncestorContainer)) return n;
+     }
+-}, st = (t, e, n, r) => {
+-    const [o, c] = ((t, [e, n]) => [ m(t, e), m(t, n) ])(n, r), s = E(r), i = r[0] - r[1] > 0, l = i ? o : c, f = ft(t, e, i ? c : o);
+-    return [ f, s ? f : ft(t, e, l) ];
+-}, it = (t, [e, n], [r, o]) => {
+-    const c = rt(t).createRange();
+-    return K(e) && t !== e ? n < 1 ? c.setStartBefore(e) : c.setStartAfter(e) : c.setStart(e, n), 
+-    K(r) && t !== r ? o < 1 ? c.setEndBefore(r) : c.setEndAfter(r) : c.setEnd(r, o), 
+-    c;
+-}, lt = (t, e, n, r, o) => {
+-    const c = ot(t);
+-    if (o || ct(c, t)) {
+-        const o = it(t, ...st(t, e, n, r)), s = r[0] - r[1] > 0;
+-        c.removeAllRanges(), c.addRange(o), s && (c.collapseToEnd(), c.extend(o.startContainer, o.startOffset));
++}, ct = (t, e, n, o) => {
++    const [r, s] = ((t, [e, n]) => [ m(t, e), m(t, n) ])(n, o), c = E(o), i = o[0] - o[1] > 0, l = i ? r : s, f = ft(t, e, i ? s : r);
++    return [ f, c ? f : ft(t, e, l) ];
++}, it = (t, [e, n], [o, r]) => {
++    const s = ot(t).createRange();
++    return K(e) && t !== e ? n < 1 ? s.setStartBefore(e) : s.setStartAfter(e) : s.setStart(e, n), 
++    K(o) && t !== o ? r < 1 ? s.setEndBefore(o) : s.setEndAfter(o) : s.setEnd(o, r), 
++    s;
++}, lt = (t, e, n, o, r) => {
++    const s = rt(t);
++    if (r || st(s, t)) {
++        const r = it(t, ...ct(t, e, n, o)), c = o[0] - o[1] > 0;
++        s.removeAllRanges(), s.addRange(r), c && (s.collapseToEnd(), s.extend(r.startContainer, r.startOffset));
+     }
+-}, ft = (t, e, [n, r]) => e(({t: e, o, i: c, l: s}) => {
++}, ft = (t, e, [n, o]) => e(({t: e, o: r, i: s, l: c}) => {
+     let i, l = 0;
+     for (;i = e(); ) if (4 === i) {
+-        if (l < n.length) for (let t = n[l++]; t > 0; t--) o();
++        if (l < n.length) for (let t = n[l++]; t > 0; t--) r();
+     } else {
+-        const t = s();
+-        if (r <= t) return [ c(), r ];
+-        r -= t;
++        const t = c();
++        if (o <= t) return [ s(), o ];
++        o -= t;
+     }
+     return [ t, 0 ];
+-}, t), ut = (e, n, r, o) => {
+-    let c = !0;
+-    if (e === r && !r.hasChildNodes()) return [ [], 0 ];
+-    if (K(r) && r.hasChildNodes()) {
+-        const e = t(o, r.childNodes.length - 1);
+-        r = r.childNodes[e], c = e === o, o = 0;
++}, t), ut = (e, n, o, r) => {
++    let s = !0;
++    if (e === o && !o.hasChildNodes()) return [ [], 0 ];
++    if (K(o) && o.hasChildNodes()) {
++        const e = t(r, o.childNodes.length - 1);
++        o = o.childNodes[e], s = e === r, r = 0;
+     }
+-    return n(({t, u: s, p: i, h: l, i: f, l: u, m: a}) => {
+-        s(r), 4 !== a() && i();
++    return n(({t, u: c, p: i, h: l, i: f, l: u, m: a}) => {
++        c(o), 4 !== a() && i();
+         const p = n(() => {
+             const t = [];
+             for (;a() && f() !== e; ) {
+@@ -385,30 +385,46 @@ var Z = t => 3 === t.nodeType, K = t => 1 === t.nodeType, Q = t => 8 === t.nodeT
+         });
+         let d = 0;
+         for (;t(); ) {
+-            const t = nt(r, f());
++            const t = nt(o, f());
+             if (0 === t || 16 & t) {
+-                if (c) break;
++                if (s) break;
+             } else if (4 & t) break;
+             d += u();
+         }
+-        return [ p, d + o ];
++        return [ p, d + r ];
+     }, e);
+-}, at = (t, e, {startOffset: n, startContainer: r, endOffset: o, endContainer: c}) => {
+-    const s = ut(t, e, r, n);
+-    return [ s, r === c && n === o ? s : ut(t, e, c, o) ];
+-}, pt = (e, n, r, o) => {
+-    const c = st(e, n, r, o), [s] = c[0];
+-    if (E(o) && K(s)) return s.getBoundingClientRect();
+-    const i = it(e, ...c).getBoundingClientRect();
+-    if (!i.width && !i.height && Z(s)) {
+-        const n = t(c[0][1], s.length - 1), r = rt(e).createRange();
+-        return r.setStart(s, n), r.setEnd(s, n + 1), r.getBoundingClientRect();
++}, at = (t, e, {startOffset: n, startContainer: o, endOffset: r, endContainer: s}) => {
++    const c = ut(t, e, o, n);
++    return [ c, o === s && n === r ? c : ut(t, e, s, r) ];
++}, pt = (t, e) => e(({t, i: e}) => {
++    let n = "";
++    const o = [];
++    let r;
++    for (;r = t(); ) if (4 === r) {
++        const t = e();
++        let r = !1;
++        for (;o.length && !o[o.length - 1].contains(t); ) o.pop(), r = !0;
++        r && (n += "\n"), o.push(t);
++    } else 1 === r ? n += e().data : 3 === r ? n += "\n" : 2 === r && (n += "\0");
++    return n;
++}, t), dt = (t, e) => {
++    const n = rt(t), o = st(n, t);
++    if (!o) return [ [ [ 0 ], 0 ], [ [ 0 ], 0 ] ];
++    const r = at(t, e, o), s = nt(n.anchorNode, n.focusNode);
++    return (0 === s ? n.anchorOffset > n.focusOffset : 2 & s) ? [ r[1], r[0] ] : r;
++}, yt = (e, n, o, r) => {
++    const s = ct(e, n, o, r), [c] = s[0];
++    if (E(r) && K(c)) return c.getBoundingClientRect();
++    const i = it(e, ...s).getBoundingClientRect();
++    if (!i.width && !i.height && Z(c)) {
++        const n = t(s[0][1], c.length - 1), o = ot(e).createRange();
++        return o.setStart(c, n), o.setEnd(c, n + 1), o.getBoundingClientRect();
+     }
+     return i;
+-}, dt = "undefined" != typeof navigator && /Mac|iP(hone|od|ad)/.test(navigator.platform), yt = (t, e) => {
+-    const n = t.endsWith("+"), r = (n ? t.slice(0, -2) : t).split("+"), o = n ? "+" : r.pop(), c = "Space" === o ? " " : o.toLowerCase();
+-    let s = !1, i = !1, l = !1, f = !1;
+-    return r.forEach(t => {
++}, xt = "undefined" != typeof navigator && /Mac|iP(hone|od|ad)/.test(navigator.platform), ht = (t, e) => {
++    const n = t.endsWith("+"), o = (n ? t.slice(0, -2) : t).split("+"), r = n ? "+" : o.pop(), s = "Space" === r ? " " : r.toLowerCase();
++    let c = !1, i = !1, l = !1, f = !1;
++    return o.forEach(t => {
+         switch (t) {
+           case "Ctrl":
+             i = !0;
+@@ -419,7 +435,7 @@ var Z = t => 3 === t.nodeType, K = t => 1 === t.nodeType, Q = t => 8 === t.nodeT
+             break;
+ 
+           case "Mod":
+-            dt ? l = !0 : i = !0;
++            xt ? l = !0 : i = !0;
+             break;
+ 
+           case "Alt":
+@@ -427,208 +443,208 @@ var Z = t => 3 === t.nodeType, K = t => 1 === t.nodeType, Q = t => 8 === t.nodeT
+             break;
+ 
+           case "Shift":
+-            s = !0;
++            c = !0;
+         }
+     }), t => {
+-        if (t.key.toLowerCase() === c && i === t.ctrlKey && l === t.metaKey && s === t.shiftKey && f === t.altKey) return !1 !== e(t);
++        if (t.key.toLowerCase() === s && i === t.ctrlKey && l === t.metaKey && c === t.shiftKey && f === t.altKey) return !1 !== e(t);
+     };
+ };
+ 
+-function xt(t) {
++function gt(t) {
+     let e = 0, n = new WeakMap;
+-    const r = Date.now, o = [], c = [], s = ([t, e], [, n]) => [ t, n.concat(e) ], i = () => {
++    const o = Date.now, r = [], s = [], c = ([t, e], [, n]) => [ t, n.concat(e) ], i = () => {
+         const e = n.get(t.doc);
+         return n = new WeakMap, e;
+     }, l = () => {
+         let t = i();
+         if (t) {
+-            const n = r();
+-            o.length && n - e < 500 && (t = s(o.pop(), t)), e = n, o.push(t), c.length = 0, 
+-            o.length > 100 && o.shift();
++            const n = o();
++            r.length && n - e < 500 && (t = c(r.pop(), t)), e = n, r.push(t), s.length = 0, 
++            r.length > 100 && r.shift();
+         }
+     }, f = (e, n) => {
+         if (l(), e.length) {
+-            const [r, o] = e[e.length - 1];
+-            t.apply(o);
+-            const c = i();
+-            c && (e.pop(), n.push(c), t.selection = r);
++            const [o, r] = e[e.length - 1];
++            t.apply(r);
++            const s = i();
++            s && (e.pop(), n.push(s), t.selection = o);
+         }
+     }, u = () => {
+-        f(o, c);
++        f(r, s);
+     }, a = () => {
+-        f(c, o);
++        f(s, r);
+     };
+-    t.hook("apply", (e, r) => {
+-        const o = t.doc, c = t.selection, i = r(e), l = t.doc;
+-        if (i && o !== l) {
+-            const t = [ c, J(o, i) ], e = n.get(o);
+-            n.set(l, e ? s(e, t) : t);
++    t.hook("apply", (e, o) => {
++        const r = t.doc, s = t.selection, i = o(e), l = t.doc;
++        if (i && r !== l) {
++            const t = [ s, J(r, i) ], e = n.get(r);
++            n.set(l, e ? c(e, t) : t);
+         }
+-    }), t.on("change", l), t.hook("keyboard", yt("Mod+Z", u)), t.hook("keyboard", yt("Shift+Mod+Z", a)), 
+-    t.set(xt, {
++    }), t.on("change", l), t.hook("keyboard", ht("Mod+Z", u)), t.hook("keyboard", ht("Shift+Mod+Z", a)), 
++    t.set(gt, {
+         undo: u,
+         redo: a,
+-        stack: t => (l(), t ? c : o)
++        stack: t => (l(), t ? s : r)
+     });
+ }
+ 
+-var ht, gt = [], mt = () => {}, kt = t => {
++var mt, kt = [], vt = () => {}, _t = t => {
+     throw Error(t);
+-}, vt = ({doc: t, readonly: e = !1, schema: n, isBlock: r = et, onWarn: i = console.warn, onError: l = kt}) => {
+-    let f = [ 0, 0 ];
+-    const u = t => {
+-        if (!n) return i("An unsafe operation was detected. We recommend using schema option."), 
++}, wt = ({doc: n, readonly: o = !1, schema: i, isBlock: l = et, onWarn: f = console.warn, onError: u = _t}) => {
++    let a = [ 0, 0 ];
++    const p = t => {
++        if (!i) return f("An unsafe operation was detected. We recommend using schema option."), 
+         !0;
+-        const e = n["~standard"].validate(t);
+-        if (e instanceof Promise) l("async validate is not supported"); else {
++        const e = i["~standard"].validate(t);
++        if (e instanceof Promise) u("async validate is not supported"); else {
+             if (!e.issues) return !0;
+-            i(e.issues.map(t => t.message).join("\n"));
++            f(e.issues.map(t => t.message).join("\n"));
+         }
+         return !1;
+     };
+-    n && !u(t) && l("Invalid document");
+-    const a = new Map, p = new WeakMap, d = t => a.get(t) || gt, y = new Map;
+-    let x = new Set;
+-    const h = t => {
+-        const e = y.get(t);
+-        e && (x.size || s(() => {
+-            const t = x;
+-            x = new Set, t.forEach(t => {
++    i && !p(n) && u("Invalid document");
++    const d = new Map, y = new WeakMap, x = t => d.get(t) || kt, h = new Map;
++    let m = new Set;
++    const v = t => {
++        const e = h.get(t);
++        e && (m.size || c(() => {
++            const t = m;
++            m = new Set, t.forEach(t => {
+                 t();
+             });
+         }), e.forEach(t => {
+-            x.add(t);
++            m.add(t);
+         }));
+-    }, m = n => {
+-        if (!e) {
+-            const e = d("apply"), r = e.length, o = t, c = f;
+-            let s = !1;
++    }, _ = t => {
++        if (!o) {
++            const e = x("apply"), o = e.length, r = n, s = a;
++            let c = !1;
+             try {
+-                let o = !1;
+-                for (let c of Array.isArray(n) ? n : [ n ]) {
+-                    let n = 0, s = null;
+-                    const l = () => {
+-                        if (n < r) {
+-                            const t = n;
+-                            e[n](c, u), t === n && u(c);
+-                        } else if (n === r) {
+-                            n++;
++                let r = !1;
++                for (let s of Array.isArray(t) ? t : [ t ]) {
++                    let t = 0, c = null;
++                    const i = () => {
++                        if (t < o) {
++                            const n = t;
++                            e[t](s, l), n === t && l(s);
++                        } else if (t === o) {
++                            t++;
+                             try {
+-                                const [e, n] = G(t, f, c);
+-                                t = e, v(n), s = c, B(c) && (o = !0);
+-                            } catch (l) {
+-                                i("rollback operation: " + l);
++                                const [t, e] = G(n, a, s);
++                                n = t, w(e), c = s, B(s) && (r = !0);
++                            } catch (i) {
++                                f("rollback operation: " + i);
+                             }
+                         }
+-                    }, u = t => (null == t ? n = r + 1 : (c = t, n++, l()), s);
+-                    if (l(), !s) return w;
++                    }, l = e => (null == e ? t = o + 1 : (s = e, t++, i()), c);
++                    if (i(), !c) return b;
+                 }
+-                s = !o || u(t);
++                c = !r || p(n);
+             } finally {
+-                s || (t = o, f = c);
++                c || (n = r, a = s);
+             }
+-            t !== o && h("change");
++            n !== r && v("change");
+         }
+-        return w;
+-    }, v = e => {
+-        !V(t, e) || f[0] === e[0] && f[1] === e[1] || (f = e, h("selectionchange"));
+-    }, w = {
++        return b;
++    }, w = t => {
++        !V(n, t) || a[0] === t[0] && a[1] === t[1] || (a = t, v("selectionchange"));
++    }, b = {
+         get doc() {
+-            return t;
++            return n;
+         },
+         get selection() {
+-            return f;
++            return a;
+         },
+         set selection(t) {
+-            v(t);
++            w(t);
+         },
+         get readonly() {
+-            return e;
++            return o;
+         },
+         set readonly(t) {
+-            e = t, h("readonly");
++            o = t, v("readonly");
+         },
+-        apply: m,
++        apply: _,
+         on: (t, e) => {
+-            let n = y.get(t);
+-            return n || y.set(t, n = new Set), n.add(e), () => {
++            let n = h.get(t);
++            return n || h.set(t, n = new Set), n.add(e), () => {
+                 n.delete(e);
+             };
+         },
+         hook: (t, e) => {
+-            let n = a.get(t);
+-            return n || a.set(t, n = []), n.push(e), () => {
++            let n = d.get(t);
++            return n || d.set(t, n = []), n.push(e), () => {
+                 const t = n.indexOf(e);
+                 -1 !== t && n.splice(t, 1);
+             };
+         },
+         exec: (t, ...e) => {
+-            const n = t(w, ...e);
+-            return void 0 === n ? w : n;
++            const n = t(b, ...e);
++            return void 0 === n ? b : n;
+         },
+-        get: t => (p.has(t) || l("No value found for key"), p.get(t)),
+-        set: (t, e) => (p.set(t, e), w),
+-        input: n => {
+-            if (!window.InputEvent || !c(InputEvent.prototype.getTargetRanges)) return i("beforeinput event is not supported."), 
+-            mt;
+-            const {contentEditable: s, role: l, ariaMultiLine: u, ariaReadOnly: a} = n, p = n.style.whiteSpace;
+-            n.role = "textbox", n.style.whiteSpace = "pre-wrap", n.ariaMultiLine = "true";
+-            let y = !1, x = null, h = !1, _ = !1, b = !1, M = f, S = null;
+-            const O = rt(n), A = ((t, e) => {
+-                let n = null, r = null, o = null;
+-                const c = () => {
+-                    if (null != o) return o;
+-                    if (r) if (Z(r)) {
+-                        const t = r.data;
+-                        if (t) return o = "\n" === t ? i() ? 3 : 5 : 1;
+-                    } else if (K(r)) {
+-                        if ("false" === r.contentEditable) return o = 2;
++        get: t => (y.has(t) || u("No value found for key"), y.get(t)),
++        set: (t, e) => (y.set(t, e), b),
++        input: c => {
++            if (!window.InputEvent || !s(InputEvent.prototype.getTargetRanges)) return f("beforeinput event is not supported."), 
++            vt;
++            const {contentEditable: i, role: u, ariaMultiLine: p, ariaReadOnly: d} = c, y = c.style.whiteSpace;
++            c.role = "textbox", c.style.whiteSpace = "pre-wrap", c.ariaMultiLine = "true";
++            let h = !1, m = null, v = null, M = !1, S = !1, O = !1, A = a, R = null, D = !1, L = !1;
++            const B = ot(c), I = ((t, e) => {
++                let n = null, o = null, r = null;
++                const s = () => {
++                    if (null != r) return r;
++                    if (o) if (Z(o)) {
++                        const t = o.data;
++                        if (t) return r = "\n" === t ? i() ? 3 : 5 : 1;
++                    } else if (K(o)) {
++                        if ("false" === o.contentEditable) return r = 2;
+                         {
+-                            const t = $.get(r.tagName);
+-                            if (null != t) return o = 1 === t ? i() ? 3 : 5 : 3 === t ? 2 : 6;
+-                            if (e(r)) return o = 4;
++                            const t = $.get(o.tagName);
++                            if (null != t) return r = 1 === t ? i() ? 3 : 5 : 3 === t ? 2 : 6;
++                            if (e(o)) return r = 4;
+                         }
+-                    } else if (!(t => 11 === t.nodeType)(r)) return o = 6;
+-                    return o = 0;
+-                }, s = () => {
+-                    const t = c();
+-                    if (o = null, 2 === t || 6 === t) {
+-                        const t = r;
+-                        if (r = n.nextSibling(), !r) for (;(r = n.nextNode()) && t.contains(r); ) ;
+-                        return r;
++                    } else if (!(t => 11 === t.nodeType)(o)) return r = 6;
++                    return r = 0;
++                }, c = () => {
++                    const t = s();
++                    if (r = null, 2 === t || 6 === t) {
++                        const t = o;
++                        if (o = n.nextSibling(), !o) for (;(o = n.nextNode()) && t.contains(o); ) ;
++                        return o;
+                     }
+-                    return r = n.nextNode();
++                    return o = n.nextNode();
+                 }, i = () => {
+-                    const t = r.parentNode;
++                    const t = o.parentNode;
+                     return a(() => {
+-                        for (o = 0; s(); ) {
+-                            if (c()) return !0;
+-                            if (!t.contains(r)) break;
++                        for (r = 0; c(); ) {
++                            if (s()) return !0;
++                            if (!t.contains(o)) break;
+                         }
+                         return !1;
+                     });
+                 }, l = () => {
+-                    const t = c();
++                    const t = s();
+                     return 0 === t || 6 === t;
+                 }, f = (t, e) => {
+-                    for (;(o = null) || (r = t ? n.previousSibling() : n.nextSibling()); ) if (e ? 4 === c() : !l()) return !0;
++                    for (;(r = null) || (o = t ? n.previousSibling() : n.nextSibling()); ) if (e ? 4 === s() : !l()) return !0;
+                     return !1;
+                 }, u = {
+                     t: () => {
+-                        for (;s(); ) {
+-                            const t = c();
++                        for (;c(); ) {
++                            const t = s();
+                             if (t && 6 !== t) return t;
+                         }
+                     },
+-                    m: c,
+-                    i: () => r,
++                    m: s,
++                    i: () => o,
+                     l: () => {
+-                        const t = c();
+-                        return 1 === t ? r.data.length : 2 === t ? 1 : 0;
++                        const t = s();
++                        return 1 === t ? o.data.length : 2 === t ? 1 : 0;
+                     },
+                     u: t => {
+-                        o = null, n.currentNode = r = t, l() && !f(!0) && (o = null, n.currentNode = r = t, 
+-                        f(!1) || (o = null, n.currentNode = r = t));
++                        r = null, n.currentNode = o = t, l() && !f(!0) && (r = null, n.currentNode = o = t, 
++                        f(!1) || (r = null, n.currentNode = o = t));
+                     },
+                     h: () => {
+                         f(!0, !0);
+@@ -637,56 +653,56 @@ var ht, gt = [], mt = () => {}, kt = t => {
+                         f(!1, !0);
+                     },
+                     p: () => {
+-                        for (;(o = null) || (r = n.parentNode()); ) if (4 === c()) return;
++                        for (;(r = null) || (o = n.parentNode()); ) if (4 === s()) return;
+                     }
+-                }, a = (e, c) => {
+-                    const s = n, i = r, l = o;
++                }, a = (e, s) => {
++                    const c = n, i = o, l = r;
+                     try {
+-                        return n || (n = t.createTreeWalker(r = c, 5)), e(u);
++                        return n || (n = t.createTreeWalker(o = s, 5)), e(u);
+                     } finally {
+-                        n = s, r = i, o = l, n && i && (n.currentNode = i);
++                        n = c, o = i, r = l, n && i && (n.currentNode = i);
+                     }
+                 };
+                 return a;
+-            })(O, r), R = () => {
+-                n.contentEditable = e ? "false" : "true", n.ariaReadOnly = e ? "true" : null;
++            })(B, l), N = () => {
++                c.contentEditable = o ? "false" : "true", c.ariaReadOnly = o ? "true" : null;
+             };
+-            R();
+-            const D = () => {
+-                _ || (lt(n, A, t, f, !0), M = f, n.focus({
++            N();
++            const P = () => {
++                S || (lt(c, I, n, a, !0), A = a, c.focus({
+                     preventScroll: !0
+                 }));
+-            }, L = () => {
+-                S = null, f[0] === M[0] && f[1] === M[1] || (lt(n, A, t, f), M = f);
+-            }, B = () => {
+-                null != S && clearTimeout(S);
+-            }, I = w.on("change", () => {
+-                _ || requestAnimationFrame(D);
+-            }), P = w.on("selectionchange", () => {
+-                f[0] === M[0] && f[1] === M[1] || (B(), S = setTimeout(L, 50));
+-            }), H = w.on("readonly", R), N = t => {
+-                for (const e of d("paste")) {
++            }, H = () => {
++                R = null, a[0] === A[0] && a[1] === A[1] || (lt(c, I, n, a), A = a);
++            }, W = () => {
++                null != R && clearTimeout(R);
++            }, C = b.on("change", () => {
++                S || requestAnimationFrame(P);
++            }), F = b.on("selectionchange", () => {
++                a[0] === A[0] && a[1] === A[1] || (W(), R = setTimeout(H, 50));
++            }), z = b.on("readonly", N), q = t => {
++                for (const e of x("paste")) {
+                     const n = e(t);
+                     if (n) {
+                         if (!0 === n) return;
+                         return n;
+                     }
+                 }
+-                i("failed to serialize pasted data");
+-            }, W = ((t, e) => {
+-                let n = !1, r = [];
+-                const o = t => {
+-                    n && r.push(...t);
+-                }, c = new MutationObserver(t => {
+-                    o(t), n || e();
+-                }), s = () => {
+-                    o(c.takeRecords());
++                f("failed to serialize pasted data");
++            }, G = ((t, e) => {
++                let n = !1, o = [];
++                const r = t => {
++                    n && o.push(...t);
++                }, s = new MutationObserver(t => {
++                    r(t), n || e();
++                }), c = () => {
++                    r(s.takeRecords());
+                 }, i = () => {
+-                    s();
+-                    const t = r;
+-                    return r = [], t;
++                    c();
++                    const t = o;
++                    return o = [], t;
+                 };
+-                return c.observe(t, {
++                return s.observe(t, {
+                     characterData: !0,
+                     characterDataOldValue: !0,
+                     childList: !0,
+@@ -695,90 +711,122 @@ var ht, gt = [], mt = () => {}, kt = t => {
+                     k: t => {
+                         let e;
+                         for (;e = t.pop(); ) if ("childList" === e.type) {
+-                            const {target: t, removedNodes: n, addedNodes: r, nextSibling: o} = e;
+-                            for (let e = n.length - 1; e >= 0; e--) t.insertBefore(n[e], o);
+-                            for (let e = r.length - 1; e >= 0; e--) t.removeChild(r[e]);
++                            const {target: t, removedNodes: n, addedNodes: o, nextSibling: r} = e;
++                            for (let e = n.length - 1; e >= 0; e--) t.insertBefore(n[e], r);
++                            for (let e = o.length - 1; e >= 0; e--) t.removeChild(o[e]);
+                         } else e.target.data = e.oldValue;
+                         i();
+                     },
+                     v: t => {
+-                        !n && t && s(), n = t;
++                        !n && t && c(), n = t;
+                     },
+                     _: i,
+                     M: () => {
+-                        r.length = 0, c.disconnect();
++                        o.length = 0, s.disconnect();
+                     }
+                 };
+-            })(n, () => {
+-                B(), lt(n, A, t, f);
+-            }), C = () => {
+-                v(M = k(t, ((t, e) => {
+-                    const n = ot(t), r = ct(n, t);
+-                    if (!r) return [ [ [ 0 ], 0 ], [ [ 0 ], 0 ] ];
+-                    const o = at(t, e, r), c = nt(n.anchorNode, n.focusNode);
+-                    return (0 === c ? n.anchorOffset > n.focusOffset : 2 & c) ? [ o[1], o[0] ] : o;
+-                })(n, A)));
+-            }, F = () => {
+-                const e = W._();
+-                W.v(!1), e.length && (W.k(e), O.removeEventListener("selectionchange", Y), lt(n, A, t, f, !0), 
+-                O.addEventListener("selectionchange", Y)), x && (v(x[1]), m(x[0]), x = null), h = !1;
+-            }, z = t => {
+-                if (!h) for (const e of d("keyboard")) if (e(t)) return t.preventDefault(), void W.v(!1);
+-            }, q = () => {
+-                h || F();
+-            }, V = e => {
+-                e.preventDefault();
+-                const r = e.inputType;
+-                if (r.startsWith("format")) return;
++            })(c, () => {
++                W(), lt(c, I, n, a);
++            }), J = () => {
++                w(A = k(n, dt(c, I)));
++            }, j = () => {
++                if (D = !0, v) {
++                    const [n, o] = v;
++                    v = null;
++                    const r = pt(c, I);
++                    if (n !== r) {
++                        let s = 0;
++                        const c = t(n.length, r.length, o[0]);
++                        for (;s < c && n[s] === r[s]; ) s++;
++                        let i = n.length, l = r.length;
++                        const f = e(s, o[1]);
++                        for (;i > f && l > s && n[i - 1] === r[l - 1]; ) i--, l--;
++                        const u = [];
++                        i > s && u.push({
++                            type: "delete",
++                            range: [ s, i ]
++                        });
++                        const a = r.slice(s, l);
++                        a && u.push({
++                            type: "insert_text",
++                            at: s,
++                            text: a
++                        }), u.length && (m = [ u, [ s, i ] ]);
++                    }
++                }
++                const o = G._();
++                G.v(!1);
++                const r = L ? k(n, dt(c, I)) : null;
++                L = !1, o.length && (G.k(o), B.removeEventListener("selectionchange", yt), lt(c, I, n, a, !0), 
++                B.addEventListener("selectionchange", yt)), m && (w(m[1]), _(m[0]), m = null), r && V(n, r) && (a = A = r), 
++                M = !1, D = !1;
++            }, X = b.hook("apply", (t, e) => {
++                M && !D && j(), e(t);
++            }), Y = t => {
++                if (!M) for (const e of x("keyboard")) if (e(t)) return t.preventDefault(), void G.v(!1);
++            }, Q = () => {
++                M || j();
++            }, tt = t => {
++                const e = !!v;
++                e && j();
++                const r = t.inputType;
++                if (!(o || M || r || null != t.data || t.dataTransfer)) {
++                    e || J(), G.v(!0);
++                    const o = t.getTargetRanges()[0];
++                    return void (v = [ pt(c, I), o ? k(n, at(c, I, o)) : T(a) ]);
++                }
++                if (t.preventDefault(), r.startsWith("format")) return;
+                 if ("historyUndo" === r || "historyRedo" === r) return;
+-                h ? W.v(!0) : C();
+-                const o = e.getTargetRanges()[0];
+-                if (o) {
+-                    let c = "insertParagraph" === r || "insertLineBreak" === r ? "\n" : e.data;
+-                    if (null == c) {
+-                        const t = e.dataTransfer;
+-                        t && (c = t.getData("text/plain"));
++                M ? G.v(!0) : e || J();
++                const s = t.getTargetRanges()[0];
++                if (s) {
++                    let e = "insertParagraph" === r || "insertLineBreak" === r ? "\n" : t.data;
++                    if (null == e) {
++                        const n = t.dataTransfer;
++                        n && (e = n.getData("text/plain"));
+                     }
+-                    x || (x = [ [], f ]);
+-                    const s = x[0], i = k(t, at(n, A, o));
+-                    E(i) || s.push({
++                    m || (m = [ [], a ]);
++                    const o = m[0], i = k(n, at(c, I, s));
++                    E(i) || o.push({
+                         type: "delete",
+                         range: i
+-                    }), c && s.push({
++                    }), e && o.push({
+                         type: "insert_text",
+                         at: i[0],
+-                        text: c
++                        text: e
+                     });
+                 }
+-                h || F();
+-            }, G = () => {
+-                h || C(), h = !0;
+-            }, J = () => {
+-                F();
+-            }, j = () => {
+-                _ = !0, C();
+-            }, X = () => {
+-                _ = !1;
+-            }, Y = () => {
+-                !_ || h || b || C();
+-            }, Q = t => {
+-                if (C(), !E(f)) for (const e of d("copy")) e(t);
+-            }, tt = t => {
+-                t.preventDefault(), Q(t.clipboardData);
+-            }, et = t => {
+-                t.preventDefault(), e || (Q(t.clipboardData), m({
++                M || j();
++            }, et = () => {
++                M || J(), M = !0;
++            }, nt = () => {
++                j();
++            }, ct = () => {
++                S = !0, J();
++            }, it = () => {
++                S = !1;
++            }, ft = () => {
++                M && (L = !0);
++            }, yt = () => {
++                !S || M || O || J();
++            }, xt = t => {
++                if (J(), !E(a)) for (const e of x("copy")) e(t);
++            }, ht = t => {
++                t.preventDefault(), xt(t.clipboardData);
++            }, gt = t => {
++                t.preventDefault(), o || (xt(t.clipboardData), _({
+                     type: "delete",
+-                    range: T(f)
++                    range: T(a)
+                 }));
+-            }, st = t => {
++            }, mt = t => {
+                 t.preventDefault();
+-                const e = N(t.clipboardData);
++                const e = q(t.clipboardData);
+                 if (e) {
+-                    const t = T(f), n = t[0], r = [ {
++                    const t = T(a), n = t[0], o = [ {
+                         type: "delete",
+                         range: t
+                     } ];
+-                    r.push(o(e) ? {
++                    o.push(r(e) ? {
+                         type: "insert_text",
+                         at: n,
+                         text: e
+@@ -786,148 +834,150 @@ var ht, gt = [], mt = () => {}, kt = t => {
+                         type: "insert_node",
+                         at: n,
+                         fragment: e
+-                    }), m(r);
++                    }), _(o);
+                 }
+-            }, it = e => {
+-                e.preventDefault();
+-                const r = e.dataTransfer, c = ((t, e, {clientX: n, clientY: r}) => {
+-                    const o = rt(t);
+-                    if (o.caretPositionFromPoint) {
+-                        const c = o.caretPositionFromPoint(n, r);
+-                        if (c) return ut(t, e, c.offsetNode, c.offset);
+-                    } else if (o.caretRangeFromPoint) {
+-                        const c = o.caretRangeFromPoint(n, r);
+-                        if (c) return ut(t, e, c.startContainer, c.startOffset);
++            }, kt = t => {
++                t.preventDefault();
++                const e = t.dataTransfer, o = ((t, e, {clientX: n, clientY: o}) => {
++                    const r = ot(t);
++                    if (r.caretPositionFromPoint) {
++                        const s = r.caretPositionFromPoint(n, o);
++                        if (s) return ut(t, e, s.offsetNode, s.offset);
++                    } else if (r.caretRangeFromPoint) {
++                        const s = r.caretRangeFromPoint(n, o);
++                        if (s) return ut(t, e, s.startContainer, s.startOffset);
+                     }
+-                })(n, A, e);
+-                if (r && c) {
+-                    const e = N(r);
+-                    if (e) {
+-                        const n = [];
+-                        b && n.push({
++                })(c, I, t);
++                if (e && o) {
++                    const t = q(e);
++                    if (t) {
++                        const e = [];
++                        O && e.push({
+                             type: "delete",
+-                            range: T(f)
++                            range: T(a)
+                         });
+-                        const r = g(t, c), s = U(r, n);
+-                        n.push(o(e) ? {
++                        const s = g(n, o), c = U(s, e);
++                        e.push(r(t) ? {
+                             type: "insert_text",
+-                            at: s,
+-                            text: e
++                            at: c,
++                            text: t
+                         } : {
+                             type: "insert_node",
+-                            at: s,
+-                            fragment: e
++                            at: c,
++                            fragment: t
+                         });
+-                        const i = t;
+-                        m(n), t !== i && v([ s, U(r, n) ]);
++                        const i = n;
++                        _(e), n !== i && w([ c, U(s, e) ]);
+                     }
+                 }
+-                b = !1;
+-            }, ft = t => {
+-                const e = ct(ot(n), n);
+-                e && e.intersectsNode(t.target) && (b = !0, Q(t.dataTransfer));
+-            }, pt = () => {
+-                b = !1;
++                O = !1;
++            }, _t = t => {
++                const e = st(rt(c), c);
++                e && e.intersectsNode(t.target) && (O = !0, xt(t.dataTransfer));
++            }, wt = () => {
++                O = !1;
+             };
+-            O.addEventListener("selectionchange", Y), n.addEventListener("keydown", z), n.addEventListener("input", q), 
+-            n.addEventListener("beforeinput", V), n.addEventListener("compositionstart", G), 
+-            n.addEventListener("compositionend", J), n.addEventListener("focus", j), n.addEventListener("blur", X), 
+-            n.addEventListener("copy", tt), n.addEventListener("cut", et), n.addEventListener("paste", st), 
+-            n.addEventListener("drop", it), n.addEventListener("dragstart", ft), n.addEventListener("dragend", pt);
+-            const dt = [];
+-            return d("mount").forEach(t => {
+-                const e = t(n, A);
+-                e && dt.push(e);
++            B.addEventListener("selectionchange", yt), c.addEventListener("keydown", Y), c.addEventListener("input", Q), 
++            c.addEventListener("beforeinput", tt), c.addEventListener("compositionstart", et), 
++            c.addEventListener("compositionend", nt), c.addEventListener("pointerdown", ft), 
++            c.addEventListener("focus", ct), c.addEventListener("blur", it), c.addEventListener("copy", ht), 
++            c.addEventListener("cut", gt), c.addEventListener("paste", mt), c.addEventListener("drop", kt), 
++            c.addEventListener("dragstart", _t), c.addEventListener("dragend", wt);
++            const bt = [];
++            return x("mount").forEach(t => {
++                const e = t(c, I);
++                e && bt.push(e);
+             }), () => {
+-                y || (y = !0, I(), P(), H(), n.contentEditable = s, n.role = l, n.ariaMultiLine = u, 
+-                n.ariaReadOnly = a, n.style.whiteSpace = p, W.M(), O.removeEventListener("selectionchange", Y), 
+-                n.removeEventListener("keydown", z), n.removeEventListener("input", q), n.removeEventListener("beforeinput", V), 
+-                n.removeEventListener("compositionstart", G), n.removeEventListener("compositionend", J), 
+-                n.removeEventListener("focus", j), n.removeEventListener("blur", X), n.removeEventListener("copy", tt), 
+-                n.removeEventListener("cut", et), n.removeEventListener("paste", st), n.removeEventListener("drop", it), 
+-                n.removeEventListener("dragstart", ft), n.removeEventListener("dragend", pt), dt.forEach(t => {
++                h || (h = !0, C(), F(), z(), c.contentEditable = i, c.role = u, c.ariaMultiLine = p, 
++                c.ariaReadOnly = d, c.style.whiteSpace = y, G.M(), X(), B.removeEventListener("selectionchange", yt), 
++                c.removeEventListener("keydown", Y), c.removeEventListener("input", Q), c.removeEventListener("beforeinput", tt), 
++                c.removeEventListener("compositionstart", et), c.removeEventListener("compositionend", nt), 
++                c.removeEventListener("pointerdown", ft), c.removeEventListener("focus", ct), c.removeEventListener("blur", it), 
++                c.removeEventListener("copy", ht), c.removeEventListener("cut", gt), c.removeEventListener("paste", mt), 
++                c.removeEventListener("drop", kt), c.removeEventListener("dragstart", _t), c.removeEventListener("dragend", wt), 
++                bt.forEach(t => {
+                     t();
+                 }));
+             };
+         }
+     };
+-    return w.exec(xt), w;
++    return b.exec(gt), b;
+ };
+ 
+-function wt(t, e) {
++function bt(t, e) {
+     const n = e && e.voidToString;
+     t.hook("copy", e => {
+         e.setData("text/plain", b(t.doc, ...T(t.selection), n));
+     }), t.hook("paste", t => t.getData("text/plain"));
+ }
+ 
+-function _t(t, e) {
+-    const n = e.isLocked, r = e => {
+-        for (const [r] of w(t.doc, e)) if (n(r)) return !0;
++function Mt(t, e) {
++    const n = e.isLocked, o = e => {
++        for (const [o] of _(t.doc, e)) if (n(o)) return !0;
+         return !1;
+     };
+-    t.hook("apply", (e, o) => {
+-        o((e => {
+-            if ("format" !== e.type) return r("delete" === e.type ? T(e.range) : [ e.at, e.at ]);
+-            const o = t.doc, c = 0 === e.depth ? [ 0, a(o) ] : T(e.range), s = w(G(o, t.selection, e)[0], c);
+-            for (const [t] of w(o, c)) {
+-                const e = s.next().value?.[0];
++    t.hook("apply", (e, r) => {
++        r((e => {
++            if ("format" !== e.type) return o("delete" === e.type ? T(e.range) : [ e.at, e.at ]);
++            const r = t.doc, s = 0 === e.depth ? [ 0, a(r) ] : T(e.range), c = _(G(r, t.selection, e)[0], s);
++            for (const [t] of _(r, s)) {
++                const e = c.next().value?.[0];
+                 if (e && t !== e && n(t) && n(e)) return !0;
+             }
+             return !1;
+         })(e) ? null : e);
+-    }), t.set(_t, {
+-        locked: r
++    }), t.set(Mt, {
++        locked: o
+     });
+ }
+ 
+-var bt = (t, e) => {
++var Tt = (t, e) => {
+     const n = parseFloat(t);
+     return n ? t.endsWith("%") ? n / 100 * e : n : 0;
+-}, Mt = (t, e, n, r) => t < n ? t - n : e > r ? e - r : 0, Tt = (t, e, n) => [ Mt(t.left, t.right, e.left + bt(n.scrollPaddingLeft, e.width), e.right - bt(n.scrollPaddingRight, e.width)), Mt(t.top, t.bottom, e.top + bt(n.scrollPaddingTop, e.height), e.bottom - bt(n.scrollPaddingBottom, e.height)) ], Et = t => "auto" === t || "scroll" === t || "overlay" === t, St = (n, r, o, c) => {
+-    const s = c ? -o : 0;
+-    return e(s - r, t(n, s + o - r));
+-}, Ot = (t, e, n) => {
++}, Et = (t, e, n, o) => t < n ? t - n : e > o ? e - o : 0, St = (t, e, n) => [ Et(t.left, t.right, e.left + Tt(n.scrollPaddingLeft, e.width), e.right - Tt(n.scrollPaddingRight, e.width)), Et(t.top, t.bottom, e.top + Tt(n.scrollPaddingTop, e.height), e.bottom - Tt(n.scrollPaddingBottom, e.height)) ], Ot = t => "auto" === t || "scroll" === t || "overlay" === t, At = (n, o, r, s) => {
++    const c = s ? -r : 0;
++    return e(c - o, t(n, c + r - o));
++}, Rt = (t, e, n) => {
+     (n || e) && t.scrollBy({
+         top: n,
+         left: e,
+         behavior: "auto"
+     });
+-}, At = (t, e, n) => {
+-    let r = e;
+-    for (let o = e + 1; o < n; o++) a(t[o]) > a(t[r]) && (r = o);
+-    return r;
++}, Dt = (t, e, n) => {
++    let o = e;
++    for (let r = e + 1; r < n; r++) a(t[r]) > a(t[o]) && (o = r);
++    return o;
+ };
+ 
+-function Rt(t) {
++function Lt(t) {
+     let e = 0, n = t.doc;
+-    const r = new WeakMap, o = (t, e) => {
++    const o = new WeakMap, r = (t, e) => {
+         if (t === e) return;
+-        let n = 0, c = t.length, s = e.length;
+-        for (;n < c && n < s && t[n] === e[n]; ) n++;
+-        for (;n < c && n < s && t[c - 1] === e[s - 1]; ) c--, s--;
+-        const i = new Set(e.slice(n, s)), f = c - n, u = s - n;
+-        for (let a = n; a < c && a < s; a++) {
+-            const p = t[1 === u ? At(t, n, c) : a], d = e[1 === f ? At(e, n, s) : a];
+-            if (i.has(p) || r.has(d)) continue;
+-            const y = r.get(p);
+-            null != y && (r.delete(p), r.set(d, y)), l(p) && l(d) && o(p.children, d.children);
++        let n = 0, s = t.length, c = e.length;
++        for (;n < s && n < c && t[n] === e[n]; ) n++;
++        for (;n < s && n < c && t[s - 1] === e[c - 1]; ) s--, c--;
++        const i = new Set(e.slice(n, c)), f = s - n, u = c - n;
++        for (let a = n; a < s && a < c; a++) {
++            const p = t[1 === u ? Dt(t, n, s) : a], d = e[1 === f ? Dt(e, n, c) : a];
++            if (i.has(p) || o.has(d)) continue;
++            const y = o.get(p);
++            null != y && (o.delete(p), o.set(d, y)), l(p) && l(d) && r(p.children, d.children);
+         }
+     };
+-    t.set(Rt, {
+-        id: c => {
+-            const s = t.doc;
+-            if (s !== n) {
++    t.set(Lt, {
++        id: s => {
++            const c = t.doc;
++            if (c !== n) {
+                 const t = n;
+-                n = s, o(t.children, s.children);
++                n = c, r(t.children, c.children);
+             }
+-            let i = r.get(c);
+-            return null == i && r.set(c, i = ++e + ""), i;
++            let i = o.get(s);
++            return null == i && o.set(s, i = ++e + ""), i;
+         }
+     });
+ }
+ 
+-function Dt(t) {
++function Bt(t) {
+     t.hook("mount", t => {
+         t.ariaMultiLine = null;
+     }), t.hook("apply", (t, e) => {
+@@ -938,7 +988,7 @@ function Dt(t) {
+             const e = t.fragment;
+             t = {
+                 ...t,
+-                fragment: f(e) ? [ N(e) ] : e
++                fragment: f(e) ? [ H(e) ] : e
+             };
+         }
+         e(t);
+@@ -946,17 +996,17 @@ function Dt(t) {
+ }
+ 
+ exports.BlocksInRange = X, exports.ClearHistory = function(t) {
+-    const {stack: e} = t.get(xt);
++    const {stack: e} = t.get(gt);
+     e().length = 0, e(!0).length = 0;
+ }, exports.Delete = function(t, e = T(t.selection)) {
+     t.apply({
+         type: "delete",
+         range: e
+     });
+-}, exports.Format = function(t, e, n, r = T(t.selection)) {
+-    for (const o of Y(t, r)) t.apply({
++}, exports.Format = function(t, e, n, o = T(t.selection)) {
++    for (const r of Y(t, o)) t.apply({
+         type: "format",
+-        range: o,
++        range: r,
+         key: e,
+         value: n
+     });
+@@ -975,13 +1025,13 @@ exports.BlocksInRange = X, exports.ClearHistory = function(t) {
+         text: e
+     });
+ }, exports.LeavesInRange = j, exports.LockedInRange = function(t, e = T(t.selection)) {
+-    return t.get(_t).locked(e);
++    return t.get(Mt).locked(e);
+ }, exports.NodeId = function(t, e) {
+-    return t.get(Rt).id(e);
++    return t.get(Lt).id(e);
+ }, exports.Redo = function(t) {
+-    t.get(xt).redo();
++    t.get(gt).redo();
+ }, exports.Redoable = function(t) {
+-    return !!t.get(xt).stack(!0).length;
++    return !!t.get(gt).stack(!0).length;
+ }, exports.ReplaceDoc = function(t, e) {
+     t.apply({
+         type: "format",
+@@ -999,69 +1049,69 @@ exports.BlocksInRange = X, exports.ClearHistory = function(t) {
+         at: n[0],
+         text: e
+     } ]);
+-}, exports.SetBlockAttr = function(t, e, n, r = T(t.selection)) {
++}, exports.SetBlockAttr = function(t, e, n, o = T(t.selection)) {
+     t.apply({
+         type: "format",
+-        range: r,
++        range: o,
+         key: e,
+         value: n,
+         depth: -2
+     });
+-}, exports.SetVoidAttr = function(t, e, n, r = t.selection[0]) {
+-    const o = y(t.doc, r, !0);
+-    if (o && !i(o[0])) {
+-        const c = r - o[1];
++}, exports.SetVoidAttr = function(t, e, n, o = t.selection[0]) {
++    const r = y(t.doc, o, !0);
++    if (r && !i(r[0])) {
++        const s = o - r[1];
+         t.apply({
+             type: "format",
+-            range: [ c, c + 1 ],
++            range: [ s, s + 1 ],
+             key: e,
+             value: n
+         });
+     }
+-}, exports.ToggleBlockAttr = function(t, e, n, r, o = T(t.selection)) {
+-    let c = !1;
+-    for (const [s] of t.exec(X, o)) if (s[e] !== n) {
+-        c = !0;
++}, exports.ToggleBlockAttr = function(t, e, n, o, r = T(t.selection)) {
++    let s = !1;
++    for (const [c] of t.exec(X, r)) if (c[e] !== n) {
++        s = !0;
+         break;
+     }
+     t.apply({
+         type: "format",
+-        range: o,
++        range: r,
+         key: e,
+-        value: c ? n : r,
++        value: s ? n : o,
+         depth: -2
+     });
+ }, exports.ToggleFormat = function(t, e, n = T(t.selection)) {
+-    let r = !1, o = !1;
+-    for (const c of t.exec(j, n)) if (i(c) && (o = !0, !c[e])) {
+-        r = !0;
++    let o = !1, r = !1;
++    for (const s of t.exec(j, n)) if (i(s) && (r = !0, !s[e])) {
++        o = !0;
+         break;
+     }
+-    if (o) for (const c of Y(t, n)) t.apply({
++    if (r) for (const s of Y(t, n)) t.apply({
+         type: "format",
+-        range: c,
++        range: s,
+         key: e,
+-        value: r
++        value: o
+     });
+ }, exports.Undo = function(t) {
+-    t.get(xt).undo();
++    t.get(gt).undo();
+ }, exports.Undoable = function(t) {
+-    return !!t.get(xt).stack().length;
+-}, exports.blockLockPlugin = _t, exports.createEditor = vt, exports.createPlainEditor = ({text: t, singleline: e, onChange: n, ...r}) => {
+-    const o = vt({
+-        ...r,
++    return !!t.get(gt).stack().length;
++}, exports.blockLockPlugin = Mt, exports.createEditor = wt, exports.createPlainEditor = ({text: t, singleline: e, onChange: n, ...o}) => {
++    const r = wt({
++        ...o,
+         doc: {
+             children: O(t)
+         }
+-    }).exec(wt);
+-    return e && o.exec(Dt), o.on("change", () => {
+-        n(b(o.doc));
+-    }), o;
++    }).exec(bt);
++    return e && r.exec(Bt), r.on("change", () => {
++        n(b(r.doc));
++    }), r;
+ }, exports.debugPlugin = function(t) {
+     let e = new WeakMap;
+-    t.hook("apply", (n, r) => {
+-        const o = t.doc, c = r(n);
+-        c && o !== t.doc && e.set(t.doc, (e.get(o) || []).concat(c));
++    t.hook("apply", (n, o) => {
++        const r = t.doc, s = o(n);
++        s && r !== t.doc && e.set(t.doc, (e.get(r) || []).concat(s));
+     }), t.on("change", () => {
+         console.log("apply", e.get(t.doc)), e = new WeakMap, console.log("change", t.doc);
+     }), t.on("selectionchange", () => {
+@@ -1070,10 +1120,10 @@ exports.BlocksInRange = X, exports.ClearHistory = function(t) {
+ }, exports.fileTransferPlugin = (t, e) => {
+     t.hook("paste", t => {
+         const n = [];
+-        for (const r of t.items) if ("file" === r.kind) {
+-            const t = e[r.type];
++        for (const o of t.items) if ("file" === o.kind) {
++            const t = e[o.type];
+             if (t) {
+-                const e = r.getAsFile();
++                const e = o.getAsFile();
+                 e && n.push(t(e));
+             }
+         }
+@@ -1086,57 +1136,57 @@ exports.getNodeSize = a, exports.htmlTransferPlugin = function(t, e) {
+         n = void 0;
+     })), t.hook("copy", t => {
+         if (n) {
+-            const e = n[0], r = document.createElement("div");
+-            r.appendChild(ct(ot(e), e).cloneContents()), t.setData("text/html", r.innerHTML);
++            const e = n[0], o = document.createElement("div");
++            o.appendChild(st(rt(e), e).cloneContents()), t.setData("text/html", o.innerHTML);
+         }
+     }), t.hook("paste", t => {
+-        const r = t.getData("text/html");
+-        return n && r ? ((t, e, n) => {
+-            const r = n.text, o = t => {
++        const o = t.getData("text/html");
++        return n && o ? ((t, e, n) => {
++            const o = n.text, r = t => {
+                 const e = n[t.tagName.toLowerCase()];
+                 if (e) {
+                     const n = e(t);
+                     if (n) return n;
+                 }
+             };
+-            if (!ht) {
++            if (!mt) {
+                 const t = {
+                     createHTML: t => t
+                 };
+-                ht = t;
++                mt = t;
+                 try {
+                     const e = window.trustedTypes;
+-                    e && (ht = e.createPolicy("editate", t));
++                    e && (mt = e.createPolicy("editate", t));
+                 } catch {}
+             }
+-            let c;
++            let s;
+             try {
+-                c = (new DOMParser).parseFromString(ht.createHTML(t), "text/html");
++                s = (new DOMParser).parseFromString(mt.createHTML(t), "text/html");
+             } catch {
+                 return null;
+             }
+-            let s = c.body, i = !1;
+-            for (const l of [ ...s.childNodes ]) Q(l) ? "StartFragment" === l.data ? (i = !0, 
+-            s = c.createDocumentFragment()) : "EndFragment" === l.data && (i = !1) : i && s.appendChild(l);
++            let c = s.body, i = !1;
++            for (const l of [ ...c.childNodes ]) Q(l) ? "StartFragment" === l.data ? (i = !0, 
++            c = s.createDocumentFragment()) : "EndFragment" === l.data && (i = !1) : i && c.appendChild(l);
+             return e(({t, i: e}) => {
+-                let n, c = null, s = "", i = !1;
++                let n, s = null, c = "", i = !1;
+                 const l = [], f = () => {
+-                    s && (c || (c = []), c.push(r(s)), s = "");
++                    c && (s || (s = []), s.push(o(c)), c = "");
+                 }, u = () => {
+-                    f(), !c && i && (c = []), c && l.push({
+-                        children: c
+-                    }), c = null, i = !1;
++                    f(), !s && i && (s = []), s && l.push({
++                        children: s
++                    }), s = null, i = !1;
+                 };
+-                for (;n = t(); ) if (4 === n) u(); else if (i = !0, 1 === n) s += e().data; else if (2 === n) {
++                for (;n = t(); ) if (4 === n) u(); else if (i = !0, 1 === n) c += e().data; else if (2 === n) {
+                     f();
+-                    const t = o(e());
+-                    t && c.push(t);
++                    const t = r(e());
++                    t && s.push(t);
+                 } else 3 === n && u();
+                 return u(), l.length || l.push({
+                     children: []
+                 }), l;
+-            }, s);
+-        })(r, n[1], e.serializers) : null;
++            }, c);
++        })(o, n[1], e.serializers) : null;
+     });
+ }, exports.internalTransferPlugin = function(t, e) {
+     const n = e && e.mime || "application/x-editate-editor";
+@@ -1149,46 +1199,46 @@ exports.getNodeSize = a, exports.htmlTransferPlugin = function(t, e) {
+             return null;
+         }
+     });
+-}, exports.iterLeafBlocks = w, exports.iterLeaves = _, exports.keymapPlugin = function(t, e) {
++}, exports.iterLeafBlocks = _, exports.iterLeaves = w, exports.keymapPlugin = function(t, e) {
+     n(e).forEach(n => {
+-        const r = e[n];
+-        t.hook("keyboard", yt(n, r));
++        const o = e[n];
++        t.hook("keyboard", ht(n, o));
+     });
+-}, exports.mapPosition = z, exports.nodeIdPlugin = Rt, exports.plainTransferPlugin = wt, 
++}, exports.mapPosition = z, exports.nodeIdPlugin = Lt, exports.plainTransferPlugin = bt, 
+ exports.restoreSelectionPlugin = function(t) {
+     t.hook("mount", (e, n) => {
+-        let r = !1, o = 0, c = 0;
+-        const s = () => {
+-            r = !e.matches(":focus");
++        let o = !1, r = 0, s = 0;
++        const c = () => {
++            o = !e.matches(":focus");
+         }, i = () => {
+-            o = e.scrollTop, c = e.scrollLeft;
++            r = e.scrollTop, s = e.scrollLeft;
+         }, l = () => {
+-            r || (lt(e, n, t.doc, t.selection, !0), e.scrollTop || e.scrollLeft || (e.scrollTop = o, 
+-            e.scrollLeft = c)), r = !1;
++            o || (lt(e, n, t.doc, t.selection, !0), e.scrollTop || e.scrollLeft || (e.scrollTop = r, 
++            e.scrollLeft = s)), o = !1;
+         };
+-        return e.addEventListener("mousedown", s, !0), e.addEventListener("focus", l, !0), 
++        return e.addEventListener("mousedown", c, !0), e.addEventListener("focus", l, !0), 
+         e.addEventListener("scroll", i), () => {
+-            e.removeEventListener("mousedown", s, !0), e.removeEventListener("focus", l, !0), 
++            e.removeEventListener("mousedown", c, !0), e.removeEventListener("focus", l, !0), 
+             e.removeEventListener("scroll", i);
+         };
+     });
+ }, exports.scrollToSelectionPlugin = t => {
+     t.hook("mount", (e, n) => {
+-        const r = rt(e), o = r.defaultView, {body: c, documentElement: s} = r, i = o.getComputedStyle(s);
++        const o = ot(e), r = o.defaultView, {body: s, documentElement: c} = o, i = r.getComputedStyle(c);
+         let l = null;
+         const f = t.on("change", () => {
+             null == l && (l = setTimeout(() => {
+                 l = null;
+-                let r = pt(e, n, t.doc, t.selection);
++                let o = yt(e, n, t.doc, t.selection);
+                 const [f] = ft(e, n, m(t.doc, T(t.selection)[0]));
+-                for (let t = K(f) ? f : f.parentElement; t && t !== c && t !== s; t = t.parentElement) {
+-                    const e = o.getComputedStyle(t);
+-                    if (!Et(e.overflowX) && !Et(e.overflowY)) continue;
+-                    const {scrollLeft: n, scrollTop: c, scrollWidth: s, scrollHeight: i, clientLeft: l, clientTop: f, clientWidth: u, clientHeight: a} = t, p = t.getBoundingClientRect(), [d, y] = Tt(r, new DOMRect(p.left + l, p.top + f, u, a), e), {writingMode: x} = e, h = "rtl" === e.direction, g = x.startsWith("horizontal"), m = St(d, n, s - u, g ? h : x.endsWith("rl")), k = St(y, c, i - a, !g && h !== ("sideways-lr" === x));
+-                    Ot(t, m, k), r = new DOMRect(r.x - m, r.y - k, r.width, r.height);
++                for (let t = K(f) ? f : f.parentElement; t && t !== s && t !== c; t = t.parentElement) {
++                    const e = r.getComputedStyle(t);
++                    if (!Ot(e.overflowX) && !Ot(e.overflowY)) continue;
++                    const {scrollLeft: n, scrollTop: s, scrollWidth: c, scrollHeight: i, clientLeft: l, clientTop: f, clientWidth: u, clientHeight: a} = t, p = t.getBoundingClientRect(), [d, y] = St(o, new DOMRect(p.left + l, p.top + f, u, a), e), {writingMode: x} = e, h = "rtl" === e.direction, g = x.startsWith("horizontal"), m = At(d, n, c - u, g ? h : x.endsWith("rl")), k = At(y, s, i - a, !g && h !== ("sideways-lr" === x));
++                    Rt(t, m, k), o = new DOMRect(o.x - m, o.y - k, o.width, o.height);
+                 }
+-                const {clientWidth: u, clientHeight: a} = s;
+-                Ot(o, ...Tt(r, new DOMRect(0, 0, u, a), i));
++                const {clientWidth: u, clientHeight: a} = c;
++                Rt(r, ...St(o, new DOMRect(0, 0, u, a), i));
+             }, 50));
+         });
+         return () => {
+@@ -1196,16 +1246,16 @@ exports.restoreSelectionPlugin = function(t) {
+         };
+     });
+ }, exports.selectionRectPlugin = function(t, e) {
+-    t.hook("mount", (n, r) => {
+-        let o = !0, c = !1;
+-        const s = t.on("selectionchange", () => {
+-            c || (c = !0, requestAnimationFrame(() => {
+-                c = !1, o && e(() => pt(n, r, t.doc, t.selection));
++    t.hook("mount", (n, o) => {
++        let r = !0, s = !1;
++        const c = t.on("selectionchange", () => {
++            s || (s = !0, requestAnimationFrame(() => {
++                s = !1, r && e(() => yt(n, o, t.doc, t.selection));
+             }));
+         });
+         return () => {
+-            o = !1, s();
++            r = !1, c();
+         };
+     });
+-}, exports.singlelinePlugin = Dt, exports.sliceText = b;
++}, exports.singlelinePlugin = Bt, exports.sliceText = b;
+ //# sourceMappingURL=index.cjs.map
+\ No newline at end of file
+diff --git a/lib/index.js b/lib/index.js
+index 4d9711a71efc1a4bc381893e06e0a6df6ef706f4..a0b9509781ee9c9f6321262eec15384b110e0bc2 100644
+--- a/lib/index.js
++++ b/lib/index.js
+@@ -99,19 +99,19 @@ function* v(n, [r, o]) {
+     }
+ }
+ 
+-function* w(t, e) {
+-    if (!l(t) || f(t.children)) for (const [n, r, , o] of v(t, e)) for (const t of w(n, o)) t[1] += r, 
++function* _(t, e) {
++    if (!l(t) || f(t.children)) for (const [n, r, , o] of v(t, e)) for (const t of _(n, o)) t[1] += r, 
+     yield t; else yield [ t, 0, e ];
+ }
+ 
+-function* _(t, e) {
+-    if (l(t)) for (const [n, r, , o] of v(t, e)) for (const t of _(n, o)) t[1] += r, 
++function* w(t, e) {
++    if (l(t)) for (const [n, r, , o] of v(t, e)) for (const t of w(n, o)) t[1] += r, 
+     yield t; else yield [ t, 0, e ];
+ }
+ 
+ var b = (e, n = 0, r = 1 / 0, o) => {
+     let c = "", s = n;
+-    for (const [t, l, [f, u]] of _(e, [ n, r ])) {
++    for (const [t, l, [f, u]] of w(e, [ n, r ])) {
+         for (let t = l - s; t > 0; t--) c += "\n";
+         i(t) ? c += t.text.slice(f, u) : o && f < u && (c += o(t)), s = l + a(t);
+     }
+@@ -126,7 +126,7 @@ var b = (e, n = 0, r = 1 / 0, o) => {
+ })), O = "delete", R = "insert_text", D = "insert_node", L = "format", B = ({type: t}) => t !== R && t !== O, I = (t, e) => {
+     const o = n(t);
+     return o.length === n(e).length && o.every(n => n in e && ("text" === n || r(t[n], e[n])));
+-}, P = t => {
++}, N = t => {
+     const e = [];
+     let n;
+     for (let r of t) {
+@@ -140,34 +140,34 @@ var b = (e, n = 0, r = 1 / 0, o) => {
+         e.push(n = r);
+     }
+     return e.length ? e : t.slice(-1);
+-}, H = (t, e) => {
++}, P = (t, e) => {
+     const n = t.length - 1, r = t.concat(e);
+     if (n >= 0 && e.length) {
+         const e = l(r[n]);
+         if (e === l(r[n + 1])) {
+-            if (!e) return t.slice(0, n).concat(P(r.slice(n)));
+-            r.splice(n, 2, N(r.slice(n, n + 2)));
++            if (!e) return t.slice(0, n).concat(N(r.slice(n)));
++            r.splice(n, 2, H(r.slice(n, n + 2)));
+         }
+     }
+     return r.length || r.push({
+         text: ""
+     }), r;
+-}, N = t => ({
++}, H = t => ({
+     ...t[0],
+-    children: t.reduce((t, e) => H(t, e.children), [])
++    children: t.reduce((t, e) => P(t, e.children), [])
+ }), W = (t, {range: e, depth: n = -1}, r) => {
+     const o = E(e), c = (t, e) => n < 0 ? !!(t & 1 << -n - 1) : n === e, s = (t, e, n, f) => {
+         let u = 0, d = !1, p = 0, y = 0;
+         const h = [];
+-        for (const [m, k, x, w] of v(t, e)) {
++        for (const [m, k, x, _] of v(t, e)) {
+             h.length || (p = x);
+-            const t = S(w, a(m)), e = f + k;
++            const t = S(_, a(m)), e = f + k;
+             let g = m;
+             if (l(m)) {
+                 let t;
+-                [g, t] = s(m, w, n + 1, e), u |= t << 1;
++                [g, t] = s(m, _, n + 1, e), u |= t << 1;
+             } else if ((t || o) && (u |= 2), t && c(1, n + 1)) {
+-                const [t, o] = w, c = [ e + t, e + o ];
++                const [t, o] = _, c = [ e + t, e + o ];
+                 i(m) ? (t > 0 && h.push({
+                     ...m,
+                     text: m.text.slice(0, t)
+@@ -186,7 +186,7 @@ var b = (e, n = 0, r = 1 / 0, o) => {
+             const {children: e} = t, n = e.slice(0, p).concat(h, e.slice(y + 1));
+             g = {
+                 ...t,
+-                children: P(n)
++                children: N(n)
+             };
+         }
+         return c(u, n) && (g = r(g, n, [ f + e[0], f + e[1] ])), [ g, u ];
+@@ -194,11 +194,11 @@ var b = (e, n = 0, r = 1 / 0, o) => {
+     return s(t, e, 0, 0)[0];
+ }, C = (t, e, n, r) => {
+     const o = !r.length, [c, s] = g(t, e, o), i = e < n ? g(t, n, o)[1] : s, l = f(r);
+-    return l !== f(t.children) && (r = l ? N(r).children : [ {
++    return l !== f(t.children) && (r = l ? H(r).children : [ {
+         children: r
+     } ]), {
+         ...t,
+-        children: H(H(c.children, r), i.children)
++        children: P(P(c.children, r), i.children)
+     };
+ }, F = (t, e) => e >= 0 && e <= a(t), U = (t, e) => e.reduce((t, e) => z(t, e), t), z = (t, e, n) => {
+     switch (e.type) {
+@@ -313,7 +313,7 @@ function* X(t, e = T(t.selection)) {
+     if (E(e)) {
+         const n = y(t.doc, e[0])?.[0];
+         n && (yield n);
+-    } else for (const [n, , r] of _(t.doc, e)) S(r, a(n)) && (yield n);
++    } else for (const [n, , r] of w(t.doc, e)) S(r, a(n)) && (yield n);
+ }
+ 
+ function* Y(t, e = T(t.selection)) {
+@@ -321,7 +321,7 @@ function* Y(t, e = T(t.selection)) {
+     if (E(e)) {
+         const [t, r] = p(n, e[0]);
+         yield [ t, e[0] - r, [ r, r ] ];
+-    } else for (const r of w(n, e)) S(r[2], a(r[0])) && (yield r);
++    } else for (const r of _(n, e)) S(r[2], a(r[0])) && (yield r);
+ }
+ 
+ function Z(t, e = T(t.selection)) {
+@@ -373,7 +373,7 @@ function $(t, e) {
+ function* tt(t, [e, n]) {
+     if (e >= n) return void (yield [ e, n ]);
+     let r = e;
+-    for (const [o, c, s] of _(t.doc, [ e, n ])) !i(o) && S(s, a(o)) && (r < c && (yield [ r, c ]), 
++    for (const [o, c, s] of w(t.doc, [ e, n ])) !i(o) && S(s, a(o)) && (r < c && (yield [ r, c ]), 
+     r = c + 1);
+     r < n && (yield [ r, n ]);
+ }
+@@ -496,10 +496,26 @@ var st = t => 3 === t.nodeType, it = t => 1 === t.nodeType, lt = t => 8 === t.no
+         }
+         return [ d, p + o ];
+     }, e);
+-}, wt = (t, e, {startOffset: n, startContainer: r, endOffset: o, endContainer: c}) => {
++}, _t = (t, e, {startOffset: n, startContainer: r, endOffset: o, endContainer: c}) => {
+     const s = vt(t, e, r, n);
+     return [ s, r === c && n === o ? s : vt(t, e, c, o) ];
+-}, _t = (e, n, r, o) => {
++}, wt = (t, e) => e(({t, i: e}) => {
++    let n = "";
++    const r = [];
++    let o;
++    for (;o = t(); ) if (4 === o) {
++        const t = e();
++        let o = !1;
++        for (;r.length && !r[r.length - 1].contains(t); ) r.pop(), o = !0;
++        o && (n += "\n"), r.push(t);
++    } else 1 === o ? n += e().data : 3 === o ? n += "\n" : 2 === o && (n += "\0");
++    return n;
++}, t), bt = (t, e) => {
++    const n = yt(t), r = ht(n, t);
++    if (!r) return [ [ [ 0 ], 0 ], [ [ 0 ], 0 ] ];
++    const o = _t(t, e, r), c = dt(n.anchorNode, n.focusNode);
++    return (0 === c ? n.anchorOffset > n.focusOffset : 2 & c) ? [ o[1], o[0] ] : o;
++}, Mt = (e, n, r, o) => {
+     const c = gt(e, n, r, o), [s] = c[0];
+     if (E(o) && it(s)) return s.getBoundingClientRect();
+     const i = mt(e, ...c).getBoundingClientRect();
+@@ -508,7 +524,7 @@ var st = t => 3 === t.nodeType, it = t => 1 === t.nodeType, lt = t => 8 === t.no
+         return r.setStart(s, n), r.setEnd(s, n + 1), r.getBoundingClientRect();
+     }
+     return i;
+-}, bt = "undefined" != typeof navigator && /Mac|iP(hone|od|ad)/.test(navigator.platform), Mt = (t, e) => {
++}, Tt = "undefined" != typeof navigator && /Mac|iP(hone|od|ad)/.test(navigator.platform), Et = (t, e) => {
+     const n = t.endsWith("+"), r = (n ? t.slice(0, -2) : t).split("+"), o = n ? "+" : r.pop(), c = "Space" === o ? " " : o.toLowerCase();
+     let s = !1, i = !1, l = !1, f = !1;
+     return r.forEach(t => {
+@@ -522,7 +538,7 @@ var st = t => 3 === t.nodeType, it = t => 1 === t.nodeType, lt = t => 8 === t.no
+             break;
+ 
+           case "Mod":
+-            bt ? l = !0 : i = !0;
++            Tt ? l = !0 : i = !0;
+             break;
+ 
+           case "Alt":
+@@ -537,7 +553,7 @@ var st = t => 3 === t.nodeType, it = t => 1 === t.nodeType, lt = t => 8 === t.no
+     };
+ };
+ 
+-function Tt(t) {
++function St(t) {
+     let e = 0, n = /* @__PURE__ */ new WeakMap;
+     const r = Date.now, o = [], c = [], s = ([t, e], [, n]) => [ t, n.concat(e) ], i = () => {
+         const e = n.get(t.doc);
+@@ -567,138 +583,138 @@ function Tt(t) {
+             const t = [ c, J(o, i) ], e = n.get(o);
+             n.set(l, e ? s(e, t) : t);
+         }
+-    }), t.on("change", l), t.hook("keyboard", Mt("Mod+Z", u)), t.hook("keyboard", Mt("Shift+Mod+Z", a)), 
+-    t.set(Tt, {
++    }), t.on("change", l), t.hook("keyboard", Et("Mod+Z", u)), t.hook("keyboard", Et("Shift+Mod+Z", a)), 
++    t.set(St, {
+         undo: u,
+         redo: a,
+         stack: t => (l(), t ? c : o)
+     });
+ }
+ 
+-function Et(t) {
+-    t.get(Tt).undo();
++function At(t) {
++    t.get(St).undo();
+ }
+ 
+-function St(t) {
+-    t.get(Tt).redo();
++function Ot(t) {
++    t.get(St).redo();
+ }
+ 
+-function At(t) {
+-    return !!t.get(Tt).stack().length;
++function Rt(t) {
++    return !!t.get(St).stack().length;
+ }
+ 
+-function Ot(t) {
+-    return !!t.get(Tt).stack(!0).length;
++function Dt(t) {
++    return !!t.get(St).stack(!0).length;
+ }
+ 
+-function Rt(t) {
+-    const {stack: e} = t.get(Tt);
++function Lt(t) {
++    const {stack: e} = t.get(St);
+     e().length = 0, e(!0).length = 0;
+ }
+ 
+-var Dt, Lt = [], Bt = () => {}, It = t => {
++var Bt, It = [], Nt = () => {}, Pt = t => {
+     throw Error(t);
+-}, Pt = ({doc: t, readonly: e = !1, schema: n, isBlock: r = at, onWarn: i = console.warn, onError: l = It}) => {
+-    let f = [ 0, 0 ];
+-    const u = t => {
+-        if (!n) return i("An unsafe operation was detected. We recommend using schema option."), 
++}, Ht = ({doc: n, readonly: r = !1, schema: i, isBlock: l = at, onWarn: f = console.warn, onError: u = Pt}) => {
++    let a = [ 0, 0 ];
++    const d = t => {
++        if (!i) return f("An unsafe operation was detected. We recommend using schema option."), 
+         !0;
+-        const e = n["~standard"].validate(t);
+-        if (e instanceof Promise) l("async validate is not supported"); else {
++        const e = i["~standard"].validate(t);
++        if (e instanceof Promise) u("async validate is not supported"); else {
+             if (!e.issues) return !0;
+-            i(e.issues.map(t => t.message).join("\n"));
++            f(e.issues.map(t => t.message).join("\n"));
+         }
+         return !1;
+     };
+-    n && !u(t) && l("Invalid document");
+-    const a = /* @__PURE__ */ new Map, d = /* @__PURE__ */ new WeakMap, p = t => a.get(t) || Lt, y = /* @__PURE__ */ new Map;
+-    let h = /* @__PURE__ */ new Set;
+-    const g = t => {
+-        const e = y.get(t);
+-        e && (h.size || s(() => {
+-            const t = h;
+-            h = /* @__PURE__ */ new Set, t.forEach(t => {
++    i && !d(n) && u("Invalid document");
++    const p = /* @__PURE__ */ new Map, y = /* @__PURE__ */ new WeakMap, h = t => p.get(t) || It, g = /* @__PURE__ */ new Map;
++    let k = /* @__PURE__ */ new Set;
++    const v = t => {
++        const e = g.get(t);
++        e && (k.size || s(() => {
++            const t = k;
++            k = /* @__PURE__ */ new Set, t.forEach(t => {
+                 t();
+             });
+         }), e.forEach(t => {
+-            h.add(t);
++            k.add(t);
+         }));
+-    }, k = n => {
+-        if (!e) {
+-            const e = p("apply"), r = e.length, o = t, c = f;
++    }, _ = t => {
++        if (!r) {
++            const e = h("apply"), r = e.length, o = n, c = a;
+             let s = !1;
+             try {
+                 let o = !1;
+-                for (let c of Array.isArray(n) ? n : [ n ]) {
+-                    let n = 0, s = null;
+-                    const l = () => {
+-                        if (n < r) {
+-                            const t = n;
+-                            e[n](c, u), t === n && u(c);
+-                        } else if (n === r) {
+-                            n++;
++                for (let c of Array.isArray(t) ? t : [ t ]) {
++                    let t = 0, s = null;
++                    const i = () => {
++                        if (t < r) {
++                            const n = t;
++                            e[t](c, l), n === t && l(c);
++                        } else if (t === r) {
++                            t++;
+                             try {
+-                                const [e, n] = G(t, f, c);
+-                                t = e, v(n), s = c, B(c) && (o = !0);
+-                            } catch (l) {
+-                                i("rollback operation: " + l);
++                                const [t, e] = G(n, a, c);
++                                n = t, w(e), s = c, B(c) && (o = !0);
++                            } catch (i) {
++                                f("rollback operation: " + i);
+                             }
+                         }
+-                    }, u = t => (null == t ? n = r + 1 : (c = t, n++, l()), s);
+-                    if (l(), !s) return w;
++                    }, l = e => (null == e ? t = r + 1 : (c = e, t++, i()), s);
++                    if (i(), !s) return b;
+                 }
+-                s = !o || u(t);
++                s = !o || d(n);
+             } finally {
+-                s || (t = o, f = c);
++                s || (n = o, a = c);
+             }
+-            t !== o && g("change");
++            n !== o && v("change");
+         }
+-        return w;
+-    }, v = e => {
+-        !V(t, e) || f[0] === e[0] && f[1] === e[1] || (f = e, g("selectionchange"));
+-    }, w = {
++        return b;
++    }, w = t => {
++        !V(n, t) || a[0] === t[0] && a[1] === t[1] || (a = t, v("selectionchange"));
++    }, b = {
+         get doc() {
+-            return t;
++            return n;
+         },
+         get selection() {
+-            return f;
++            return a;
+         },
+         set selection(t) {
+-            v(t);
++            w(t);
+         },
+         get readonly() {
+-            return e;
++            return r;
+         },
+         set readonly(t) {
+-            e = t, g("readonly");
++            r = t, v("readonly");
+         },
+-        apply: k,
++        apply: _,
+         on: (t, e) => {
+-            let n = y.get(t);
+-            return n || y.set(t, n = /* @__PURE__ */ new Set), n.add(e), () => {
++            let n = g.get(t);
++            return n || g.set(t, n = /* @__PURE__ */ new Set), n.add(e), () => {
+                 n.delete(e);
+             };
+         },
+         hook: (t, e) => {
+-            let n = a.get(t);
+-            return n || a.set(t, n = []), n.push(e), () => {
++            let n = p.get(t);
++            return n || p.set(t, n = []), n.push(e), () => {
+                 const t = n.indexOf(e);
+                 -1 !== t && n.splice(t, 1);
+             };
+         },
+         exec: (t, ...e) => {
+-            const n = t(w, ...e);
+-            return void 0 === n ? w : n;
++            const n = t(b, ...e);
++            return void 0 === n ? b : n;
+         },
+-        get: t => (d.has(t) || l("No value found for key"), d.get(t)),
+-        set: (t, e) => (d.set(t, e), w),
+-        input: n => {
+-            if (!window.InputEvent || !c(InputEvent.prototype.getTargetRanges)) return i("beforeinput event is not supported."), 
+-            Bt;
+-            const {contentEditable: s, role: l, ariaMultiLine: u, ariaReadOnly: a} = n, d = n.style.whiteSpace;
+-            n.role = "textbox", n.style.whiteSpace = "pre-wrap", n.ariaMultiLine = "true";
+-            let y = !1, h = null, g = !1, _ = !1, b = !1, M = f, S = null;
+-            const A = pt(n), O = ((t, e) => {
++        get: t => (y.has(t) || u("No value found for key"), y.get(t)),
++        set: (t, e) => (y.set(t, e), b),
++        input: s => {
++            if (!window.InputEvent || !c(InputEvent.prototype.getTargetRanges)) return f("beforeinput event is not supported."), 
++            Nt;
++            const {contentEditable: i, role: u, ariaMultiLine: d, ariaReadOnly: p} = s, y = s.style.whiteSpace;
++            s.role = "textbox", s.style.whiteSpace = "pre-wrap", s.ariaMultiLine = "true";
++            let g = !1, k = null, v = null, M = !1, S = !1, A = !1, O = a, R = null, D = !1, L = !1;
++            const B = pt(s), I = ((t, e) => {
+                 let n = null, r = null, o = null;
+                 const c = () => {
+                     if (null != o) return o;
+@@ -772,32 +788,32 @@ var Dt, Lt = [], Bt = () => {}, It = t => {
+                     }
+                 };
+                 return a;
+-            })(A, r), R = () => {
+-                n.contentEditable = e ? "false" : "true", n.ariaReadOnly = e ? "true" : null;
++            })(B, l), N = () => {
++                s.contentEditable = r ? "false" : "true", s.ariaReadOnly = r ? "true" : null;
+             };
+-            R();
+-            const D = () => {
+-                _ || (kt(n, O, t, f, !0), M = f, n.focus({
++            N();
++            const P = () => {
++                S || (kt(s, I, n, a, !0), O = a, s.focus({
+                     preventScroll: !0
+                 }));
+-            }, L = () => {
+-                S = null, f[0] === M[0] && f[1] === M[1] || (kt(n, O, t, f), M = f);
+-            }, B = () => {
+-                null != S && clearTimeout(S);
+-            }, I = w.on("change", () => {
+-                _ || requestAnimationFrame(D);
+-            }), P = w.on("selectionchange", () => {
+-                f[0] === M[0] && f[1] === M[1] || (B(), S = setTimeout(L, 50));
+-            }), H = w.on("readonly", R), N = t => {
+-                for (const e of p("paste")) {
++            }, H = () => {
++                R = null, a[0] === O[0] && a[1] === O[1] || (kt(s, I, n, a), O = a);
++            }, W = () => {
++                null != R && clearTimeout(R);
++            }, C = b.on("change", () => {
++                S || requestAnimationFrame(P);
++            }), F = b.on("selectionchange", () => {
++                a[0] === O[0] && a[1] === O[1] || (W(), R = setTimeout(H, 50));
++            }), z = b.on("readonly", N), q = t => {
++                for (const e of h("paste")) {
+                     const n = e(t);
+                     if (n) {
+                         if (!0 === n) return;
+                         return n;
+                     }
+                 }
+-                i("failed to serialize pasted data");
+-            }, W = ((t, e) => {
++                f("failed to serialize pasted data");
++            }, G = ((t, e) => {
+                 let n = !1, r = [];
+                 const o = t => {
+                     n && r.push(...t);
+@@ -833,72 +849,104 @@ var Dt, Lt = [], Bt = () => {}, It = t => {
+                         r.length = 0, c.disconnect();
+                     }
+                 };
+-            })(n, () => {
+-                B(), kt(n, O, t, f);
+-            }), C = () => {
+-                v(M = x(t, ((t, e) => {
+-                    const n = yt(t), r = ht(n, t);
+-                    if (!r) return [ [ [ 0 ], 0 ], [ [ 0 ], 0 ] ];
+-                    const o = wt(t, e, r), c = dt(n.anchorNode, n.focusNode);
+-                    return (0 === c ? n.anchorOffset > n.focusOffset : 2 & c) ? [ o[1], o[0] ] : o;
+-                })(n, O)));
+-            }, F = () => {
+-                const e = W._();
+-                W.v(!1), e.length && (W.k(e), A.removeEventListener("selectionchange", Z), kt(n, O, t, f, !0), 
+-                A.addEventListener("selectionchange", Z)), h && (v(h[1]), k(h[0]), h = null), g = !1;
+-            }, z = t => {
+-                if (!g) for (const e of p("keyboard")) if (e(t)) return t.preventDefault(), void W.v(!1);
+-            }, q = () => {
+-                g || F();
+-            }, V = e => {
+-                e.preventDefault();
+-                const r = e.inputType;
+-                if (r.startsWith("format")) return;
+-                if ("historyUndo" === r || "historyRedo" === r) return;
+-                g ? W.v(!0) : C();
+-                const o = e.getTargetRanges()[0];
+-                if (o) {
+-                    let c = "insertParagraph" === r || "insertLineBreak" === r ? "\n" : e.data;
+-                    if (null == c) {
+-                        const t = e.dataTransfer;
+-                        t && (c = t.getData("text/plain"));
++            })(s, () => {
++                W(), kt(s, I, n, a);
++            }), J = () => {
++                w(O = x(n, bt(s, I)));
++            }, X = () => {
++                if (D = !0, v) {
++                    const [n, r] = v;
++                    v = null;
++                    const o = wt(s, I);
++                    if (n !== o) {
++                        let c = 0;
++                        const s = t(n.length, o.length, r[0]);
++                        for (;c < s && n[c] === o[c]; ) c++;
++                        let i = n.length, l = o.length;
++                        const f = e(c, r[1]);
++                        for (;i > f && l > c && n[i - 1] === o[l - 1]; ) i--, l--;
++                        const u = [];
++                        i > c && u.push({
++                            type: "delete",
++                            range: [ c, i ]
++                        });
++                        const a = o.slice(c, l);
++                        a && u.push({
++                            type: "insert_text",
++                            at: c,
++                            text: a
++                        }), u.length && (k = [ u, [ c, i ] ]);
+                     }
+-                    h || (h = [ [], f ]);
+-                    const s = h[0], i = x(t, wt(n, O, o));
+-                    E(i) || s.push({
++                }
++                const r = G._();
++                G.v(!1);
++                const o = L ? x(n, bt(s, I)) : null;
++                L = !1, r.length && (G.k(r), B.removeEventListener("selectionchange", rt), kt(s, I, n, a, !0), 
++                B.addEventListener("selectionchange", rt)), k && (w(k[1]), _(k[0]), k = null), o && V(n, o) && (a = O = o), 
++                M = !1, D = !1;
++            }, Y = b.hook("apply", (t, e) => {
++                M && !D && X(), e(t);
++            }), Z = t => {
++                if (!M) for (const e of h("keyboard")) if (e(t)) return t.preventDefault(), void G.v(!1);
++            }, j = () => {
++                M || X();
++            }, K = t => {
++                const e = !!v;
++                e && X();
++                const o = t.inputType;
++                if (!(r || M || o || null != t.data || t.dataTransfer)) {
++                    e || J(), G.v(!0);
++                    const r = t.getTargetRanges()[0];
++                    return void (v = [ wt(s, I), r ? x(n, _t(s, I, r)) : T(a) ]);
++                }
++                if (t.preventDefault(), o.startsWith("format")) return;
++                if ("historyUndo" === o || "historyRedo" === o) return;
++                M ? G.v(!0) : e || J();
++                const c = t.getTargetRanges()[0];
++                if (c) {
++                    let e = "insertParagraph" === o || "insertLineBreak" === o ? "\n" : t.data;
++                    if (null == e) {
++                        const n = t.dataTransfer;
++                        n && (e = n.getData("text/plain"));
++                    }
++                    k || (k = [ [], a ]);
++                    const r = k[0], i = x(n, _t(s, I, c));
++                    E(i) || r.push({
+                         type: "delete",
+                         range: i
+-                    }), c && s.push({
++                    }), e && r.push({
+                         type: "insert_text",
+                         at: i[0],
+-                        text: c
++                        text: e
+                     });
+                 }
+-                g || F();
+-            }, G = () => {
+-                g || C(), g = !0;
+-            }, J = () => {
+-                F();
+-            }, X = () => {
+-                _ = !0, C();
+-            }, Y = () => {
+-                _ = !1;
+-            }, Z = () => {
+-                !_ || g || b || C();
+-            }, j = t => {
+-                if (C(), !E(f)) for (const e of p("copy")) e(t);
+-            }, K = t => {
+-                t.preventDefault(), j(t.clipboardData);
+-            }, Q = t => {
+-                t.preventDefault(), e || (j(t.clipboardData), k({
++                M || X();
++            }, Q = () => {
++                M || J(), M = !0;
++            }, $ = () => {
++                X();
++            }, tt = () => {
++                S = !0, J();
++            }, et = () => {
++                S = !1;
++            }, nt = () => {
++                M && (L = !0);
++            }, rt = () => {
++                !S || M || A || J();
++            }, ot = t => {
++                if (J(), !E(a)) for (const e of h("copy")) e(t);
++            }, ct = t => {
++                t.preventDefault(), ot(t.clipboardData);
++            }, lt = t => {
++                t.preventDefault(), r || (ot(t.clipboardData), _({
+                     type: "delete",
+-                    range: T(f)
++                    range: T(a)
+                 }));
+-            }, $ = t => {
++            }, ut = t => {
+                 t.preventDefault();
+-                const e = N(t.clipboardData);
++                const e = q(t.clipboardData);
+                 if (e) {
+-                    const t = T(f), n = t[0], r = [ {
++                    const t = T(a), n = t[0], r = [ {
+                         type: "delete",
+                         range: t
+                     } ];
+@@ -910,11 +958,11 @@ var Dt, Lt = [], Bt = () => {}, It = t => {
+                         type: "insert_node",
+                         at: n,
+                         fragment: e
+-                    }), k(r);
++                    }), _(r);
+                 }
+-            }, tt = e => {
+-                e.preventDefault();
+-                const r = e.dataTransfer, c = ((t, e, {clientX: n, clientY: r}) => {
++            }, at = t => {
++                t.preventDefault();
++                const e = t.dataTransfer, r = ((t, e, {clientX: n, clientY: r}) => {
+                     const o = pt(t);
+                     if (o.caretPositionFromPoint) {
+                         const c = o.caretPositionFromPoint(n, r);
+@@ -923,60 +971,62 @@ var Dt, Lt = [], Bt = () => {}, It = t => {
+                         const c = o.caretRangeFromPoint(n, r);
+                         if (c) return vt(t, e, c.startContainer, c.startOffset);
+                     }
+-                })(n, O, e);
+-                if (r && c) {
+-                    const e = N(r);
+-                    if (e) {
+-                        const n = [];
+-                        b && n.push({
++                })(s, I, t);
++                if (e && r) {
++                    const t = q(e);
++                    if (t) {
++                        const e = [];
++                        A && e.push({
+                             type: "delete",
+-                            range: T(f)
++                            range: T(a)
+                         });
+-                        const r = m(t, c), s = U(r, n);
+-                        n.push(o(e) ? {
++                        const c = m(n, r), s = U(c, e);
++                        e.push(o(t) ? {
+                             type: "insert_text",
+                             at: s,
+-                            text: e
++                            text: t
+                         } : {
+                             type: "insert_node",
+                             at: s,
+-                            fragment: e
++                            fragment: t
+                         });
+-                        const i = t;
+-                        k(n), t !== i && v([ s, U(r, n) ]);
++                        const i = n;
++                        _(e), n !== i && w([ s, U(c, e) ]);
+                     }
+                 }
+-                b = !1;
+-            }, et = t => {
+-                const e = ht(yt(n), n);
+-                e && e.intersectsNode(t.target) && (b = !0, j(t.dataTransfer));
+-            }, nt = () => {
+-                b = !1;
++                A = !1;
++            }, dt = t => {
++                const e = ht(yt(s), s);
++                e && e.intersectsNode(t.target) && (A = !0, ot(t.dataTransfer));
++            }, gt = () => {
++                A = !1;
+             };
+-            A.addEventListener("selectionchange", Z), n.addEventListener("keydown", z), n.addEventListener("input", q), 
+-            n.addEventListener("beforeinput", V), n.addEventListener("compositionstart", G), 
+-            n.addEventListener("compositionend", J), n.addEventListener("focus", X), n.addEventListener("blur", Y), 
+-            n.addEventListener("copy", K), n.addEventListener("cut", Q), n.addEventListener("paste", $), 
+-            n.addEventListener("drop", tt), n.addEventListener("dragstart", et), n.addEventListener("dragend", nt);
+-            const rt = [];
+-            return p("mount").forEach(t => {
+-                const e = t(n, O);
+-                e && rt.push(e);
++            B.addEventListener("selectionchange", rt), s.addEventListener("keydown", Z), s.addEventListener("input", j), 
++            s.addEventListener("beforeinput", K), s.addEventListener("compositionstart", Q), 
++            s.addEventListener("compositionend", $), s.addEventListener("pointerdown", nt), 
++            s.addEventListener("focus", tt), s.addEventListener("blur", et), s.addEventListener("copy", ct), 
++            s.addEventListener("cut", lt), s.addEventListener("paste", ut), s.addEventListener("drop", at), 
++            s.addEventListener("dragstart", dt), s.addEventListener("dragend", gt);
++            const mt = [];
++            return h("mount").forEach(t => {
++                const e = t(s, I);
++                e && mt.push(e);
+             }), () => {
+-                y || (y = !0, I(), P(), H(), n.contentEditable = s, n.role = l, n.ariaMultiLine = u, 
+-                n.ariaReadOnly = a, n.style.whiteSpace = d, W.M(), A.removeEventListener("selectionchange", Z), 
+-                n.removeEventListener("keydown", z), n.removeEventListener("input", q), n.removeEventListener("beforeinput", V), 
+-                n.removeEventListener("compositionstart", G), n.removeEventListener("compositionend", J), 
+-                n.removeEventListener("focus", X), n.removeEventListener("blur", Y), n.removeEventListener("copy", K), 
+-                n.removeEventListener("cut", Q), n.removeEventListener("paste", $), n.removeEventListener("drop", tt), 
+-                n.removeEventListener("dragstart", et), n.removeEventListener("dragend", nt), rt.forEach(t => {
++                g || (g = !0, C(), F(), z(), s.contentEditable = i, s.role = u, s.ariaMultiLine = d, 
++                s.ariaReadOnly = p, s.style.whiteSpace = y, G.M(), Y(), B.removeEventListener("selectionchange", rt), 
++                s.removeEventListener("keydown", Z), s.removeEventListener("input", j), s.removeEventListener("beforeinput", K), 
++                s.removeEventListener("compositionstart", Q), s.removeEventListener("compositionend", $), 
++                s.removeEventListener("pointerdown", nt), s.removeEventListener("focus", tt), s.removeEventListener("blur", et), 
++                s.removeEventListener("copy", ct), s.removeEventListener("cut", lt), s.removeEventListener("paste", ut), 
++                s.removeEventListener("drop", at), s.removeEventListener("dragstart", dt), s.removeEventListener("dragend", gt), 
++                mt.forEach(t => {
+                     t();
+                 }));
+             };
+         }
+     };
+-    return w.exec(Tt), w;
+-}, Ht = (t, e) => {
++    return b.exec(St), b;
++}, Wt = (t, e) => {
+     t.hook("paste", t => {
+         const n = [];
+         for (const r of t.items) if ("file" === r.kind) {
+@@ -990,14 +1040,14 @@ var Dt, Lt = [], Bt = () => {}, It = t => {
+     });
+ };
+ 
+-function Nt(t, e) {
++function Ct(t, e) {
+     const n = e && e.voidToString;
+     t.hook("copy", e => {
+         e.setData("text/plain", b(t.doc, ...T(t.selection), n));
+     }), t.hook("paste", t => t.getData("text/plain"));
+ }
+ 
+-function Wt(t, e) {
++function Ft(t, e) {
+     let n;
+     t.hook("mount", (t, e) => (n = [ t, e ], () => {
+         n = void 0;
+@@ -1016,19 +1066,19 @@ function Wt(t, e) {
+                     if (n) return n;
+                 }
+             };
+-            if (!Dt) {
++            if (!Bt) {
+                 const t = {
+                     createHTML: t => t
+                 };
+-                Dt = t;
++                Bt = t;
+                 try {
+                     const e = window.trustedTypes;
+-                    e && (Dt = e.createPolicy("editate", t));
++                    e && (Bt = e.createPolicy("editate", t));
+                 } catch {}
+             }
+             let c;
+             try {
+-                c = (new DOMParser).parseFromString(Dt.createHTML(t), "text/html");
++                c = (new DOMParser).parseFromString(Bt.createHTML(t), "text/html");
+             } catch {
+                 return null;
+             }
+@@ -1057,7 +1107,7 @@ function Wt(t, e) {
+     });
+ }
+ 
+-function Ct(t, e) {
++function Ut(t, e) {
+     const n = e && e.mime || "application/x-editate-editor";
+     t.hook("copy", e => {
+         e.setData(n, JSON.stringify(M(t.doc, ...T(t.selection))));
+@@ -1070,31 +1120,31 @@ function Ct(t, e) {
+     });
+ }
+ 
+-function Ft(t, e) {
++function zt(t, e) {
+     const n = e.isLocked, r = e => {
+-        for (const [r] of w(t.doc, e)) if (n(r)) return !0;
++        for (const [r] of _(t.doc, e)) if (n(r)) return !0;
+         return !1;
+     };
+     t.hook("apply", (e, o) => {
+         o((e => {
+             if ("format" !== e.type) return r("delete" === e.type ? T(e.range) : [ e.at, e.at ]);
+-            const o = t.doc, c = 0 === e.depth ? [ 0, a(o) ] : T(e.range), s = w(G(o, t.selection, e)[0], c);
+-            for (const [t] of w(o, c)) {
++            const o = t.doc, c = 0 === e.depth ? [ 0, a(o) ] : T(e.range), s = _(G(o, t.selection, e)[0], c);
++            for (const [t] of _(o, c)) {
+                 const e = s.next().value?.[0];
+                 if (e && t !== e && n(t) && n(e)) return !0;
+             }
+             return !1;
+         })(e) ? null : e);
+-    }), t.set(Ft, {
++    }), t.set(zt, {
+         locked: r
+     });
+ }
+ 
+-function Ut(t, e = T(t.selection)) {
+-    return t.get(Ft).locked(e);
++function qt(t, e = T(t.selection)) {
++    return t.get(zt).locked(e);
+ }
+ 
+-function zt(t) {
++function Vt(t) {
+     let e = /* @__PURE__ */ new WeakMap;
+     t.hook("apply", (n, r) => {
+         const o = t.doc, c = r(n);
+@@ -1106,14 +1156,14 @@ function zt(t) {
+     });
+ }
+ 
+-function qt(t, e) {
++function Gt(t, e) {
+     n(e).forEach(n => {
+         const r = e[n];
+-        t.hook("keyboard", Mt(n, r));
++        t.hook("keyboard", Et(n, r));
+     });
+ }
+ 
+-function Vt(t) {
++function Jt(t) {
+     t.hook("mount", (e, n) => {
+         let r = !1, o = 0, c = 0;
+         const s = () => {
+@@ -1132,48 +1182,48 @@ function Vt(t) {
+     });
+ }
+ 
+-var Gt = (t, e) => {
++var Xt = (t, e) => {
+     const n = parseFloat(t);
+     return n ? t.endsWith("%") ? n / 100 * e : n : 0;
+-}, Jt = (t, e, n, r) => t < n ? t - n : e > r ? e - r : 0, Xt = (t, e, n) => [ Jt(t.left, t.right, e.left + Gt(n.scrollPaddingLeft, e.width), e.right - Gt(n.scrollPaddingRight, e.width)), Jt(t.top, t.bottom, e.top + Gt(n.scrollPaddingTop, e.height), e.bottom - Gt(n.scrollPaddingBottom, e.height)) ], Yt = t => "auto" === t || "scroll" === t || "overlay" === t, Zt = (n, r, o, c) => {
++}, Yt = (t, e, n, r) => t < n ? t - n : e > r ? e - r : 0, Zt = (t, e, n) => [ Yt(t.left, t.right, e.left + Xt(n.scrollPaddingLeft, e.width), e.right - Xt(n.scrollPaddingRight, e.width)), Yt(t.top, t.bottom, e.top + Xt(n.scrollPaddingTop, e.height), e.bottom - Xt(n.scrollPaddingBottom, e.height)) ], jt = t => "auto" === t || "scroll" === t || "overlay" === t, Kt = (n, r, o, c) => {
+     const s = c ? -o : 0;
+     return e(s - r, t(n, s + o - r));
+-}, jt = (t, e, n) => {
++}, Qt = (t, e, n) => {
+     (n || e) && t.scrollBy({
+         top: n,
+         left: e,
+         behavior: "auto"
+     });
+-}, Kt = t => {
++}, $t = t => {
+     t.hook("mount", (e, n) => {
+         const r = pt(e), o = r.defaultView, {body: c, documentElement: s} = r, i = o.getComputedStyle(s);
+         let l = null;
+         const f = t.on("change", () => {
+             null == l && (l = setTimeout(() => {
+                 l = null;
+-                let r = _t(e, n, t.doc, t.selection);
++                let r = Mt(e, n, t.doc, t.selection);
+                 const [f] = xt(e, n, k(t.doc, T(t.selection)[0]));
+                 for (let t = it(f) ? f : f.parentElement; t && t !== c && t !== s; t = t.parentElement) {
+                     const e = o.getComputedStyle(t);
+-                    if (!Yt(e.overflowX) && !Yt(e.overflowY)) continue;
+-                    const {scrollLeft: n, scrollTop: c, scrollWidth: s, scrollHeight: i, clientLeft: l, clientTop: f, clientWidth: u, clientHeight: a} = t, d = t.getBoundingClientRect(), [p, y] = Xt(r, new DOMRect(d.left + l, d.top + f, u, a), e), {writingMode: h} = e, g = "rtl" === e.direction, m = h.startsWith("horizontal"), k = Zt(p, n, s - u, m ? g : h.endsWith("rl")), x = Zt(y, c, i - a, !m && g !== ("sideways-lr" === h));
+-                    jt(t, k, x), r = new DOMRect(r.x - k, r.y - x, r.width, r.height);
++                    if (!jt(e.overflowX) && !jt(e.overflowY)) continue;
++                    const {scrollLeft: n, scrollTop: c, scrollWidth: s, scrollHeight: i, clientLeft: l, clientTop: f, clientWidth: u, clientHeight: a} = t, d = t.getBoundingClientRect(), [p, y] = Zt(r, new DOMRect(d.left + l, d.top + f, u, a), e), {writingMode: h} = e, g = "rtl" === e.direction, m = h.startsWith("horizontal"), k = Kt(p, n, s - u, m ? g : h.endsWith("rl")), x = Kt(y, c, i - a, !m && g !== ("sideways-lr" === h));
++                    Qt(t, k, x), r = new DOMRect(r.x - k, r.y - x, r.width, r.height);
+                 }
+                 const {clientWidth: u, clientHeight: a} = s;
+-                jt(o, ...Xt(r, new DOMRect(0, 0, u, a), i));
++                Qt(o, ...Zt(r, new DOMRect(0, 0, u, a), i));
+             }, 50));
+         });
+         return () => {
+             null != l && clearTimeout(l), f();
+         };
+     });
+-}, Qt = (t, e, n) => {
++}, te = (t, e, n) => {
+     let r = e;
+     for (let o = e + 1; o < n; o++) a(t[o]) > a(t[r]) && (r = o);
+     return r;
+ };
+ 
+-function $t(t) {
++function ee(t) {
+     let e = 0, n = t.doc;
+     const r = /* @__PURE__ */ new WeakMap, o = (t, e) => {
+         if (t === e) return;
+@@ -1182,13 +1232,13 @@ function $t(t) {
+         for (;n < c && n < s && t[c - 1] === e[s - 1]; ) c--, s--;
+         const i = new Set(e.slice(n, s)), f = c - n, u = s - n;
+         for (let a = n; a < c && a < s; a++) {
+-            const d = t[1 === u ? Qt(t, n, c) : a], p = e[1 === f ? Qt(e, n, s) : a];
++            const d = t[1 === u ? te(t, n, c) : a], p = e[1 === f ? te(e, n, s) : a];
+             if (i.has(d) || r.has(p)) continue;
+             const y = r.get(d);
+             null != y && (r.delete(d), r.set(p, y)), l(d) && l(p) && o(d.children, p.children);
+         }
+     };
+-    t.set($t, {
++    t.set(ee, {
+         id: c => {
+             const s = t.doc;
+             if (s !== n) {
+@@ -1201,16 +1251,16 @@ function $t(t) {
+     });
+ }
+ 
+-function te(t, e) {
+-    return t.get($t).id(e);
++function ne(t, e) {
++    return t.get(ee).id(e);
+ }
+ 
+-function ee(t, e) {
++function re(t, e) {
+     t.hook("mount", (n, r) => {
+         let o = !0, c = !1;
+         const s = t.on("selectionchange", () => {
+             c || (c = !0, requestAnimationFrame(() => {
+-                c = !1, o && e(() => _t(n, r, t.doc, t.selection));
++                c = !1, o && e(() => Mt(n, r, t.doc, t.selection));
+             }));
+         });
+         return () => {
+@@ -1219,7 +1269,7 @@ function ee(t, e) {
+     });
+ }
+ 
+-function ne(t) {
++function oe(t) {
+     t.hook("mount", t => {
+         t.ariaMultiLine = null;
+     }), t.hook("apply", (t, e) => {
+@@ -1230,24 +1280,24 @@ function ne(t) {
+             const e = t.fragment;
+             t = {
+                 ...t,
+-                fragment: f(e) ? [ N(e) ] : e
++                fragment: f(e) ? [ H(e) ] : e
+             };
+         }
+         e(t);
+     });
+ }
+ 
+-var re = ({text: t, singleline: e, onChange: n, ...r}) => {
+-    const o = Pt({
++var ce = ({text: t, singleline: e, onChange: n, ...r}) => {
++    const o = Ht({
+         ...r,
+         doc: {
+             children: A(t)
+         }
+-    }).exec(Nt);
+-    return e && o.exec(ne), o.on("change", () => {
++    }).exec(Ct);
++    return e && o.exec(oe), o.on("change", () => {
+         n(b(o.doc));
+     }), o;
+ };
+ 
+-export { Y as BlocksInRange, Rt as ClearHistory, Z as Delete, et as Format, K as InsertNode, j as InsertText, X as LeavesInRange, Ut as LockedInRange, te as NodeId, St as Redo, Ot as Redoable, $ as ReplaceDoc, Q as ReplaceText, rt as SetBlockAttr, ct as SetVoidAttr, ot as ToggleBlockAttr, nt as ToggleFormat, Et as Undo, At as Undoable, Ft as blockLockPlugin, Pt as createEditor, re as createPlainEditor, zt as debugPlugin, Ht as fileTransferPlugin, d as getChildAt, y as getLeafAt, p as getLeafBlockAt, h as getNodeOffset, a as getNodeSize, Wt as htmlTransferPlugin, Ct as internalTransferPlugin, w as iterLeafBlocks, _ as iterLeaves, qt as keymapPlugin, z as mapPosition, $t as nodeIdPlugin, Nt as plainTransferPlugin, Vt as restoreSelectionPlugin, Kt as scrollToSelectionPlugin, ee as selectionRectPlugin, ne as singlelinePlugin, b as sliceText };
++export { Y as BlocksInRange, Lt as ClearHistory, Z as Delete, et as Format, K as InsertNode, j as InsertText, X as LeavesInRange, qt as LockedInRange, ne as NodeId, Ot as Redo, Dt as Redoable, $ as ReplaceDoc, Q as ReplaceText, rt as SetBlockAttr, ct as SetVoidAttr, ot as ToggleBlockAttr, nt as ToggleFormat, At as Undo, Rt as Undoable, zt as blockLockPlugin, Ht as createEditor, ce as createPlainEditor, Vt as debugPlugin, Wt as fileTransferPlugin, d as getChildAt, y as getLeafAt, p as getLeafBlockAt, h as getNodeOffset, a as getNodeSize, Ft as htmlTransferPlugin, Ut as internalTransferPlugin, _ as iterLeafBlocks, w as iterLeaves, Gt as keymapPlugin, z as mapPosition, ee as nodeIdPlugin, Ct as plainTransferPlugin, Jt as restoreSelectionPlugin, $t as scrollToSelectionPlugin, re as selectionRectPlugin, oe as singlelinePlugin, b as sliceText };
+ //# sourceMappingURL=index.js.map
