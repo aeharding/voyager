@@ -1,0 +1,16 @@
+diff --git a/capacitor/src/main/java/com/getcapacitor/plugin/SystemBars.java b/capacitor/src/main/java/com/getcapacitor/plugin/SystemBars.java
+index fec91275ebd31c46f29657dbf66e62fab157695a..3992089824d97c344c2a31b7a95d45444a2601c6 100644
+--- a/capacitor/src/main/java/com/getcapacitor/plugin/SystemBars.java
++++ b/capacitor/src/main/java/com/getcapacitor/plugin/SystemBars.java
+@@ -337,7 +337,10 @@ public class SystemBars extends Plugin {
+         WindowInsetsControllerCompat windowInsetsControllerCompat = WindowCompat.getInsetsController(window, window.getDecorView());
+         if (bar.isEmpty() || bar.equals(BAR_STATUS_BAR)) {
+             currentStatusBarStyle = style;
+-            windowInsetsControllerCompat.setAppearanceLightStatusBars(!resolvedStyle.equals(STYLE_DARK));
++            // Let the legacy StatusBar plugin own the default status bar appearance.
++            if (!style.equals(STYLE_DEFAULT) || getBridge().getPlugin("StatusBar") == null) {
++                windowInsetsControllerCompat.setAppearanceLightStatusBars(!resolvedStyle.equals(STYLE_DARK));
++            }
+         }
+ 
+         if (bar.isEmpty() || bar.equals(BAR_GESTURE_BAR)) {
