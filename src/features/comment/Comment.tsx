@@ -1,6 +1,5 @@
 import { IonItem } from "@ionic/react";
 import React, { MouseEvent, useRef } from "react";
-import AnimateHeight from "react-animate-height";
 import { CommentView } from "threadiverse";
 import { useLongPress } from "use-long-press";
 
@@ -9,6 +8,7 @@ import Save from "#/features/labels/Save";
 import { ModeratableItemBannerOutlet } from "#/features/moderation/ModeratableItem";
 import ModeratableItem from "#/features/moderation/ModeratableItem";
 import useCanModerate from "#/features/moderation/useCanModerate";
+import Collapsible from "#/features/shared/Collapsible";
 import SlidingNestedCommentVote from "#/features/shared/sliding/SlidingNestedCommentVote";
 import { cx } from "#/helpers/css";
 import { isTouchDevice } from "#/helpers/device";
@@ -155,11 +155,11 @@ export default function Comment({
                   commentEllipsisHandleRef={commentEllipsisHandleRef}
                 />
 
-                <AnimateHeight
-                  duration={200}
-                  height={!showCollapsedComment && collapsed ? 0 : "auto"}
-                >
-                  {!stub || context ? (
+                {(!stub || context) && (
+                  <Collapsible
+                    collapsed={!showCollapsedComment && !!collapsed}
+                    clampToViewport
+                  >
                     <div className={styles.content}>
                       {!stub && (
                         <CommentContent
@@ -171,8 +171,8 @@ export default function Comment({
                       )}
                       {context}
                     </div>
-                  ) : undefined}
-                </AnimateHeight>
+                  </Collapsible>
+                )}
               </div>
             </CommentContainer>
             <Save type="comment" id={commentView.comment.id} />
