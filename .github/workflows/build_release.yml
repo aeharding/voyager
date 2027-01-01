@@ -60,14 +60,14 @@ jobs:
       - name: Deploy dist bundle over wg-ci
         uses: aeharding/actions/wg-ssh@v1
         with:
-          wg-address: 10.99.0.4/32
+          wg-address: ${{ secrets.VOYAGER_WG_ADDRESS }}
           wg-private-key: ${{ secrets.VOYAGER_WG_PRIVATE_KEY }}
           wg-preshared-key: ${{ secrets.VOYAGER_WG_PRESHARED_KEY }}
           wg-server-public-key: ${{ secrets.VOYAGER_WG_SERVER_PUBLIC_KEY }}
           wg-endpoint: ${{ secrets.VOYAGER_WG_ENDPOINT }}
-          wg-allowed-ips: 10.94.95.13/32
-          ssh-host: 10.94.95.13
-          ssh-user: deploy-voyager
+          wg-allowed-ips: ${{ secrets.VOYAGER_WG_ALLOWED_IPS }}
+          ssh-host: ${{ secrets.VOYAGER_SSH_HOST }}
+          ssh-user: ${{ secrets.VOYAGER_SSH_USER }}
           ssh-private-key: ${{ secrets.VOYAGER_SSH_PRIVATE_KEY }}
           ssh-host-key: ${{ secrets.VOYAGER_SSH_HOST_KEY }}
           ssh-command: deploy ${{ inputs.is_main_build && 'beta.vger.app' || 'vger.app' }}
