@@ -31,7 +31,7 @@ jobs:
     environment: production
     permissions:
       contents: read
-      id-token: write # aws + attestation
+      id-token: write # attestation
       attestations: write
     steps:
       - uses: actions/checkout@v7
@@ -57,15 +57,29 @@ jobs:
       - name: Build dist bundle
         run: pnpm build
 
-      - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v6
+      - name: Deploy dist bundle over wg-ci
+        uses: aeharding/actions/wg-ssh@v1
         with:
-          role-to-assume: ${{ secrets.AWS_ROLE_TO_ASSUME }}
-          aws-region: us-east-1
+          wg-address: ${{ secrets.VOYAGER_WG_ADDRESS }}
+          wg-private-key: ${{ secrets.VOYAGER_WG_PRIVATE_KEY }}
+          wg-preshared-key: ${{ secrets.VOYAGER_WG_PRESHARED_KEY }}
+          wg-server-public-key: ${{ secrets.VOYAGER_WG_SERVER_PUBLIC_KEY }}
+          wg-endpoint: ${{ secrets.VOYAGER_WG_ENDPOINT }}
+          wg-allowed-ips: ${{ secrets.VOYAGER_WG_ALLOWED_IPS }}
+          ssh-host: ${{ secrets.VOYAGER_SSH_HOST }}
+          ssh-user: ${{ secrets.VOYAGER_SSH_USER }}
+          ssh-private-key: ${{ secrets.VOYAGER_SSH_PRIVATE_KEY }}
+          ssh-host-key: ${{ secrets.VOYAGER_SSH_HOST_KEY }}
+          ssh-command: deploy ${{ inputs.is_main_build && 'beta.vger.app' || 'vger.app' }}
+          tar-dir: dist
 
-      - name: Upload dist bundle to S3
+      - name: Verify deployed site
+        env:
+          TARGET_SITE: ${{ inputs.is_main_build && 'beta.vger.app' || 'vger.app' }}
         run: |
-          aws s3 sync dist/ s3://${{ inputs.is_main_build && 'beta.vger.app' || 'vger.app'}}/ --delete
+          set -euo pipefail
+          curl -fsSI "https://${TARGET_SITE}/" >/dev/null
+          curl -fsS "https://${TARGET_SITE}/_config" | grep -q '{}'
 
       - name: Compress artifacts
         run: |
