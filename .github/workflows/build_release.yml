@@ -65,6 +65,8 @@ jobs:
           wg-preshared-key: ${{ secrets.VOYAGER_WG_PRESHARED_KEY }}
           wg-server-public-key: ${{ secrets.VOYAGER_WG_SERVER_PUBLIC_KEY }}
           wg-endpoint: ${{ secrets.VOYAGER_WG_ENDPOINT }}
+          wg-allowed-ips: 10.94.95.13/32
+          ssh-host: 10.94.95.13
           ssh-user: deploy-voyager
           ssh-private-key: ${{ secrets.VOYAGER_SSH_PRIVATE_KEY }}
           ssh-host-key: ${{ secrets.VOYAGER_SSH_HOST_KEY }}
